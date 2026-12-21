@@ -16,16 +16,95 @@ header {
     justify-self: end;
     grid-column: 3;
     margin-top: 10px;
-    margin-right: 10px;
+    margin-right: 20px;
     width: 60px;
     height: 20px;
 }
 
 .titleRow {
     display: grid;
+    margin-top: 10px;
     grid-template-columns: 1fr auto 1fr;
 
 }
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#calcScreen {
+    display: flex;
+    justify-self: center;
+    width: 350px;
+    border-radius: 12px;
+    background-color: white;
+    height: 75px;
+    margin-top: 20px;
+}
+
+#calculator {
+    display: flex;
+    justify-self: center;
+    width: 380px;
+    height: 550px;
+    border-radius: 12px;
+    margin-top: 10px;
+    background-color: black;
+    flex-direction: column;
+}
+
+#calcText {
+    font-size: 50px;
+}
+
+#calcSqrt, #calcMultiply, #calcOne, #calcSix, #calcSquare, #calcOpenParentheses {
+    margin-top: 10px;
+    width: 50px;
+    margin-left: 16px;
+    height: 50px;
+    font-size: 30px;
+}
+
+#calcCubeRt, #calcAdd, #calcSubtract, #calcDivide,
+#calcTwo, #calcThree, #calcFour, #calcFive, #calcSeven,
+#calcEight, #calcNine, #calcCube, #calcYrootX, #calcYtoX, #calcCloseParentheses, #calcFactorial {
+    margin-top: 10px;
+    width: 50px;
+    margin-left: 10px;
+    height: 50px;
+    font-size: 30px;
+}
+
+#calcSin, #calcCos, #calcTan {
+    margin-top: 10px;
+    width: 61.4px;
+    margin-left: 10px;
+    height: 50px;
+    font-size: 30px;
+}
+
+#calcEnter {
+    margin-top: 10px;
+    width: 150px;
+    margin-left: 10px;
+    height: 50px;
+    font-size: 30px;
+}
+#calcRow {
+    display: flex;
+    flex-direction: row;
+    justify-items: center;
+}
+
+#calcClear {
+    margin-top: 10px;
+    width: 85px;
+    margin-left: 10px;
+    height: 50px;
+    font-size: 30px;
+}
+
+#clearText {
+    display: flex;
+    justify-self: center;
 }
