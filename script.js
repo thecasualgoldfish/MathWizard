@@ -14,24 +14,24 @@ second.onclick = function(event) {
 
 function changeButtons() {
     second.onclick = function(event) {
-    y_to_x.id = "e_to_x";
-    sin.id = "inSin";
-    cos.id = "inCos";
-    tan.id = "inTan";
-    second.id = "first";
-    e_to_x.textContent = "e\u02E3";
-    inSin.textContent = "sin\u207B\u00B9";
-    inCos.textContent = "cos\u207B\u00B9";
-    inTan.textContent = "tan\u207B\u00B9";
-    inSin.style.fontSize = "20px";
-    inCos.style.fontSize = "20px";
-    inTan.style.fontSize = "20px";
-    let first = document.querySelector("#first");
-    first.onclick = function(event) {
+        y_to_x.id = "e_to_x";
+        sin.id = "inSin";
+        cos.id = "inCos";
+        tan.id = "inTan";
+        second.id = "first";
+        e_to_x.textContent = "e\u02E3";
+        inSin.textContent = "sin\u207B\u00B9";
+        inCos.textContent = "cos\u207B\u00B9";
+        inTan.textContent = "tan\u207B\u00B9";
+        inSin.style.fontSize = "20px";
+        inCos.style.fontSize = "20px";
+        inTan.style.fontSize = "20px";
+        let first = document.querySelector("#first");
+        first.onclick = function(event) {
             e_to_x.id = "calcYtoX";
             inSin.id = "calcSin";
-            cos.id = "calcCos";
-            tan.id = "calcTan";
+            inCos.id = "calcCos";
+            inTan.id = "calcTan";
             first.id = "second";
             calcYtoX.textContent = "y\u02E3";
             calcSin.textContent = "sin";
@@ -41,6 +41,6 @@ function changeButtons() {
             calcCos.style.fontSize = "30px";
             calcTan.style.fontSize = "30px";
             changeButtons();
-    }
+        }
     }
 }
