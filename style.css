@@ -67,7 +67,8 @@ body {
 
 #calcCubeRt, #calcAdd, #calcSubtract, #calcDivide,
 #calcTwo, #calcThree, #calcFour, #calcFive, #calcSeven,
-#calcEight, #calcNine, #calcCube, #calcYrootX, #calcYtoX, #calcCloseParentheses, #calcFactorial {
+#calcEight, #calcNine, #calcCube, #calcYrootX, #calcYtoX,
+ #calcCloseParentheses, #calcFactorial, #calcZero {
     margin-top: 10px;
     width: 50px;
     margin-left: 10px;
@@ -78,6 +79,14 @@ body {
 #calcSin, #calcCos, #calcTan {
     margin-top: 10px;
     width: 61.4px;
+    margin-left: 10px;
+    height: 50px;
+    font-size: 30px;
+}
+
+#second {
+    margin-top: 10px;
+    width: 85px;
     margin-left: 10px;
     height: 50px;
     font-size: 30px;
