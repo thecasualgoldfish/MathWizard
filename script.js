@@ -8,12 +8,14 @@ let y_to_x = document.querySelector("#calcYtoX");
 let sin = document.querySelector("#calcSin");
 let cos = document.querySelector("#calcCos");
 let tan = document.querySelector("#calcTan");
+let clear = document.querySelector("clearText");
 second.onclick = function(event) {
     changeButtons();
 }
 
 function changeButtons() {
     second.onclick = function(event) {
+        event.preventDefault();
         y_to_x.id = "e_to_x";
         sin.id = "inSin";
         cos.id = "inCos";
@@ -28,6 +30,7 @@ function changeButtons() {
         inTan.style.fontSize = "20px";
         let first = document.querySelector("#first");
         first.onclick = function(event) {
+            event.preventDefault();
             e_to_x.id = "calcYtoX";
             inSin.id = "calcSin";
             inCos.id = "calcCos";
@@ -43,4 +46,10 @@ function changeButtons() {
             changeButtons();
         }
     }
+}
+
+clear.onclick = function(event) {
+    event.preventDefault();
+    let input = document.querySelector("#calcText");
+    input.value = "";   
 }
