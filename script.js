@@ -24,24 +24,106 @@ let sqrt = document.querySelector("#calcSqrt");
 let cubeRoot = document.querySelector("#calcCubeRt");
 let square = document.querySelector("#calcSquare");
 let cube = document.querySelector("#calcCube");
+let plus = document.querySelector("#calcAdd");
+let minus = document.querySelector("#calcSubtract");
+let divide = document.querySelector("#calcDivide");
+let multiply = document.querySelector("#calcMultiply");
+
+
+y_to_x.onclick = function(event) {
+    event.preventDefault(); 
+    input.value = input.value + 0;
+    one.onclick = function(event) {
+        event.preventDefault();
+        input.value = input.value + "\u00B1";
+    }
+
+    two.onclick = function(event) {
+        event.preventDefault();
+        input.value = input.value + "\u00B2";
+    }
+
+    three.onclick = function(event) {
+        event.preventDefault();
+        input.value = input.value + "\u00B3";
+    }
+
+    four.onclick = function(event) {
+        event.preventDefault();
+        input.value = input.value + "\u00B4";
+    }
+
+    five.onclick = function(event) {
+        event.preventDefault();
+        input.value = input.value + "\u00B5";
+    }
+
+    six.onclick = function(event) {
+        event.preventDefault();
+        input.value = input.value + "\u00B6";
+    }
+
+    seven.onclick = function(event) {
+        event.preventDefault();
+        input.value = input.value + "7";
+    }
+
+    eight.onclick = function(event) {
+        event.preventDefault();
+        input.value = input.value + "8";
+    }
+
+    nine.onclick = function(event) {
+        event.preventDefault();
+        input.value = input.value + "9";
+    }
+
+    zero.onclick = function(event) {
+        event.preventDefault();
+        input.value = input.value + "0";
+    }
+}
+
+plus.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + " + ";
+}
+
+minus.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + " - ";
+}
+
+divide.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + " / ";
+}
+
+multiply.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + " x ";
+}
 
 square.onclick = function(event) {
     event.preventDefault();
-    input.value = Math.pow(input.value, 2);
+    input.value = input.value + "\u00B2"; 
 }
 
 cube.onclick = function(event) {
     event.preventDefault();
-    input.value = Math.pow(input.value, 3);
+    input.value = input.value + "\u00B3";
 }
+
 cubeRoot.onclick = function(event) {
     event.preventDefault();
-    input.value = Math.cbrt(input.value);
+    input.value = "\u221B" + "(" + input.value + ")"; 
 }
+
 sqrt.onclick = function(event) {
     event.preventDefault();
-    input.value = Math.sqrt(input.value);
+    input.value = "\u221A" + "(" + input.value + ")";
 }
+
 one.onclick = function(event) {
     event.preventDefault();
     input.value = input.value + "1";
