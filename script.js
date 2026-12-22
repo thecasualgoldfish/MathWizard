@@ -8,9 +8,17 @@ let y_to_x = document.querySelector("#calcYtoX");
 let sin = document.querySelector("#calcSin");
 let cos = document.querySelector("#calcCos");
 let tan = document.querySelector("#calcTan");
-let clear = document.querySelector("clearText");
+let clear = document.querySelector("#calcClear");
+
 second.onclick = function(event) {
+    event.preventDefault();
     changeButtons();
+}
+
+clear.onclick = function(event) {
+    event.preventDefault();
+    let input = document.querySelector("#calcText");
+    input.value = "";   
 }
 
 function changeButtons() {
@@ -46,10 +54,4 @@ function changeButtons() {
             changeButtons();
         }
     }
-}
-
-clear.onclick = function(event) {
-    event.preventDefault();
-    let input = document.querySelector("#calcText");
-    input.value = "";   
 }
