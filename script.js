@@ -9,16 +9,88 @@ let sin = document.querySelector("#calcSin");
 let cos = document.querySelector("#calcCos");
 let tan = document.querySelector("#calcTan");
 let clear = document.querySelector("#calcClear");
+let one = document.querySelector("#calcOne");
+let two = document.querySelector("#calcTwo");
+let three = document.querySelector("#calcThree");
+let four = document.querySelector("#calcFour");
+let five = document.querySelector("#calcFive");
+let six = document.querySelector("#calcSix");
+let seven = document.querySelector("#calcSeven");
+let eight = document.querySelector("#calcEight");
+let nine = document.querySelector("#calcNine");
+let zero = document.querySelector("#calcZero");
 
-second.onclick = function(event) {
+one.onclick = function(event) {
     event.preventDefault();
-    changeButtons();
+    let input = document.querySelector("#calcText");
+    input.value = input.value + "1";
 }
+
+two.onclick = function(event) {
+    event.preventDefault();
+    let input = document.querySelector("#calcText");
+    input.value = input.value + "2";
+}
+
+three.onclick = function(event) {
+    event.preventDefault();
+    let input = document.querySelector("#calcText");
+    input.value = input.value + "3";
+}
+
+four.onclick = function(event) {
+    event.preventDefault();
+    let input = document.querySelector("#calcText");
+    input.value = input.value + "4";
+}
+
+five.onclick = function(event) {
+    event.preventDefault();
+    let input = document.querySelector("#calcText");
+    input.value = input.value + "5";
+}
+
+six.onclick = function(event) {
+    event.preventDefault();
+    let input = document.querySelector("#calcText");
+    input.value = input.value + "6";
+}
+
+seven.onclick = function(event) {
+    event.preventDefault();
+    let input = document.querySelector("#calcText");
+    input.value = input.value + "7";
+}
+
+eight.onclick = function(event) {
+    event.preventDefault();
+    let input = document.querySelector("#calcText");
+    input.value = input.value + "8";
+}
+
+nine.onclick = function(event) {
+    event.preventDefault();
+    let input = document.querySelector("#calcText");
+    input.value = input.value + "9";
+}
+
+zero.onclick = function(event) {
+    event.preventDefault();
+    let input = document.querySelector("#calcText");
+    input.value = input.value + "0";
+}
+
+
 
 clear.onclick = function(event) {
     event.preventDefault();
     let input = document.querySelector("#calcText");
     input.value = "";   
+}
+
+second.onclick = function(event) {
+    event.preventDefault();
+    changeButtons();
 }
 
 function changeButtons() {
