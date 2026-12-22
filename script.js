@@ -19,74 +19,78 @@ let seven = document.querySelector("#calcSeven");
 let eight = document.querySelector("#calcEight");
 let nine = document.querySelector("#calcNine");
 let zero = document.querySelector("#calcZero");
+let input = document.querySelector("#calcText");
 let sqrt = document.querySelector("#calcSqrt");
+let cubeRoot = document.querySelector("#calcCubeRt");
+let square = document.querySelector("#calcSquare");
+let cube = document.querySelector("#calcCube");
 
+square.onclick = function(event) {
+    event.preventDefault();
+    input.value = Math.pow(input.value, 2);
+}
+
+cube.onclick = function(event) {
+    event.preventDefault();
+    input.value = Math.pow(input.value, 3);
+}
+cubeRoot.onclick = function(event) {
+    event.preventDefault();
+    input.value = Math.cbrt(input.value);
+}
 sqrt.onclick = function(event) {
     event.preventDefault();
-    let input = document.querySelector("#calcText");
     input.value = Math.sqrt(input.value);
 }
 one.onclick = function(event) {
     event.preventDefault();
-    let input = document.querySelector("#calcText");
     input.value = input.value + "1";
 }
 
 two.onclick = function(event) {
     event.preventDefault();
-    let input = document.querySelector("#calcText");
     input.value = input.value + "2";
 }
 
 three.onclick = function(event) {
     event.preventDefault();
-    let input = document.querySelector("#calcText");
     input.value = input.value + "3";
 }
 
 four.onclick = function(event) {
     event.preventDefault();
-    let input = document.querySelector("#calcText");
     input.value = input.value + "4";
 }
 
 five.onclick = function(event) {
     event.preventDefault();
-    let input = document.querySelector("#calcText");
     input.value = input.value + "5";
 }
 
 six.onclick = function(event) {
     event.preventDefault();
-    let input = document.querySelector("#calcText");
     input.value = input.value + "6";
 }
 
 seven.onclick = function(event) {
     event.preventDefault();
-    let input = document.querySelector("#calcText");
     input.value = input.value + "7";
 }
 
 eight.onclick = function(event) {
     event.preventDefault();
-    let input = document.querySelector("#calcText");
     input.value = input.value + "8";
 }
 
 nine.onclick = function(event) {
     event.preventDefault();
-    let input = document.querySelector("#calcText");
     input.value = input.value + "9";
 }
 
 zero.onclick = function(event) {
     event.preventDefault();
-    let input = document.querySelector("#calcText");
     input.value = input.value + "0";
 }
-
-
 
 clear.onclick = function(event) {
     event.preventDefault();
