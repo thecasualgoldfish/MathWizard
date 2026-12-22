@@ -19,7 +19,13 @@ let seven = document.querySelector("#calcSeven");
 let eight = document.querySelector("#calcEight");
 let nine = document.querySelector("#calcNine");
 let zero = document.querySelector("#calcZero");
+let sqrt = document.querySelector("#calcSqrt");
 
+sqrt.onclick = function(event) {
+    event.preventDefault();
+    let input = document.querySelector("#calcText");
+    input.value = Math.sqrt(input.value);
+}
 one.onclick = function(event) {
     event.preventDefault();
     let input = document.querySelector("#calcText");
