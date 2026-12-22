@@ -55,6 +55,8 @@ body {
 
 #calcText {
     font-size: 50px;
+    width: 345px;
+    border-radius: 12px;
 }
 
 #calcSqrt, #calcMultiply, #calcOne, #calcSix, #calcSquare, #calcOpenParentheses {
@@ -68,7 +70,7 @@ body {
 #calcCubeRt, #calcAdd, #calcSubtract, #calcDivide,
 #calcTwo, #calcThree, #calcFour, #calcFive, #calcSeven,
 #calcEight, #calcNine, #calcCube, #calcYrootX, #calcYtoX,
- #calcCloseParentheses, #calcFactorial, #calcZero {
+ #calcCloseParentheses, #calcFactorial, #calcZero, #e_to_x {
     margin-top: 10px;
     width: 50px;
     margin-left: 10px;
@@ -76,7 +78,7 @@ body {
     font-size: 30px;
 }
 
-#calcSin, #calcCos, #calcTan {
+#calcSin, #calcCos, #calcTan, #inSin, #inTan, #inCos {
     margin-top: 10px;
     width: 61.4px;
     margin-left: 10px;
@@ -84,7 +86,7 @@ body {
     font-size: 30px;
 }
 
-#second {
+#second, #first {
     margin-top: 10px;
     width: 85px;
     margin-left: 10px;
