@@ -28,12 +28,13 @@ let plus = document.querySelector("#calcAdd");
 let minus = document.querySelector("#calcSubtract");
 let divide = document.querySelector("#calcDivide");
 let multiply = document.querySelector("#calcMultiply");
-
+let open = document.querySelector("#calcOpenParentheses");
+let close = document.querySelector("#calcCloseParentheses");
 
 function addNumExponent() {
     one.onclick = function(event) {
         event.preventDefault();
-        input.value = input.value + "\u00B1";
+        input.value = input.value + "\u2071";
     }
 
     two.onclick = function(event) {
@@ -81,15 +82,24 @@ function addNumExponent() {
         input.value = input.value + "\u2070";
     }
 }
-
 y_to_x.onclick = function(event) {
-    event.preventDefault(); 
-    if (input.value[input.value.length - 1])
+    event.preventDefault();
+    changeExponent();
+}
+
+function changeExponent() {
+  
+    let last = input.value[input.value.length - 1]  
+    if (last != "1" || last != "2" || last != "3" || last != "4" || last != "5" || last != "6" || last != "7" 
+        || last != "8" || last != "9" || last != "0" )
     {
+        addNumExponent();
+    }
+    else {
         input.value = input.value + 0;
     }
-    addNumExponent();
 }
+
 
 plus.onclick = function(event) {
     event.preventDefault();
@@ -192,6 +202,16 @@ second.onclick = function(event) {
     changeButtons();
 }
 
+open.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + "(";
+}
+
+close.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + ")";
+}
+
 function changeButtons() {
     second.onclick = function(event) {
         event.preventDefault();
@@ -223,6 +243,18 @@ function changeButtons() {
             calcCos.style.fontSize = "30px";
             calcTan.style.fontSize = "30px";
             changeButtons();
+        }
+    }
+}
+
+
+
+calculate.onclick = function(event) {
+    event.preventDefault();
+    let equation = input.value;
+    for (letter of equation) {
+        if (letter == "(") {
+            if (letter == "")
         }
     }
 }
