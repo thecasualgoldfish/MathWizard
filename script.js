@@ -30,9 +30,7 @@ let divide = document.querySelector("#calcDivide");
 let multiply = document.querySelector("#calcMultiply");
 
 
-y_to_x.onclick = function(event) {
-    event.preventDefault(); 
-    input.value = input.value + 0;
+function addNumExponent() {
     one.onclick = function(event) {
         event.preventDefault();
         input.value = input.value + "\u00B1";
@@ -50,38 +48,47 @@ y_to_x.onclick = function(event) {
 
     four.onclick = function(event) {
         event.preventDefault();
-        input.value = input.value + "\u00B4";
+        input.value = input.value + "\u2074";
     }
 
     five.onclick = function(event) {
         event.preventDefault();
-        input.value = input.value + "\u00B5";
+        input.value = input.value + "\u2075";
     }
 
     six.onclick = function(event) {
         event.preventDefault();
-        input.value = input.value + "\u00B6";
+        input.value = input.value + "\u2076";
     }
 
     seven.onclick = function(event) {
         event.preventDefault();
-        input.value = input.value + "7";
+        input.value = input.value + "\u2077";
     }
 
     eight.onclick = function(event) {
         event.preventDefault();
-        input.value = input.value + "8";
+        input.value = input.value + "\u2078";
     }
 
     nine.onclick = function(event) {
         event.preventDefault();
-        input.value = input.value + "9";
+        input.value = input.value + "\u2079";
     }
 
     zero.onclick = function(event) {
         event.preventDefault();
-        input.value = input.value + "0";
+        input.value = input.value + "\u2070";
     }
+}
+
+y_to_x.onclick = function(event) {
+    event.preventDefault(); 
+    if (input.value[input.value.length - 1])
+    {
+        input.value = input.value + 0;
+    }
+    addNumExponent();
 }
 
 plus.onclick = function(event) {
