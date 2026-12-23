@@ -30,6 +30,7 @@ let divide = document.querySelector("#calcDivide");
 let multiply = document.querySelector("#calcMultiply");
 let open = document.querySelector("#calcOpenParentheses");
 let close = document.querySelector("#calcCloseParentheses");
+let calculate = document.querySelector("#calcEnter");
 
 function addNumExponent() {
     one.onclick = function(event) {
@@ -103,22 +104,22 @@ function changeExponent() {
 
 plus.onclick = function(event) {
     event.preventDefault();
-    input.value = input.value + " + ";
+    input.value = input.value + "+";
 }
 
 minus.onclick = function(event) {
     event.preventDefault();
-    input.value = input.value + " - ";
+    input.value = input.value + "-";
 }
 
 divide.onclick = function(event) {
     event.preventDefault();
-    input.value = input.value + " / ";
+    input.value = input.value + "/";
 }
 
 multiply.onclick = function(event) {
     event.preventDefault();
-    input.value = input.value + " x ";
+    input.value = input.value + "x";
 }
 
 square.onclick = function(event) {
@@ -247,19 +248,9 @@ function changeButtons() {
     }
 }
 
-
-
 calculate.onclick = function(event) {
     event.preventDefault();
-    let equation = input.value;
-    let parentheses = ""
-    for (letter of equation) {
-        if (letter == "(") {
+    input.value = eval(input.value);
+    input.value.load();
 
-        }
-        if (letter == ")") {
-                let value = parentheses;
-                
-        }
-    }
 }
