@@ -35,52 +35,52 @@ let calculate = document.querySelector("#calcEnter");
 function addNumExponent() {
     one.onclick = function(event) {
         event.preventDefault();
-        input.value = input.value + "\u2071";
+        input.value = "(" + input.value + ")" + "\u2071";
     }
 
     two.onclick = function(event) {
         event.preventDefault();
-        input.value = input.value + "\u00B2";
+        input.value = "(" + input.value + ")" + "\u00B2";
     }
 
     three.onclick = function(event) {
         event.preventDefault();
-        input.value = input.value + "\u00B3";
+        input.value = "(" + input.value + ")" + "\u00B3";
     }
 
     four.onclick = function(event) {
         event.preventDefault();
-        input.value = input.value + "\u2074";
+        input.value = "(" + input.value + ")" + "\u2074";
     }
 
     five.onclick = function(event) {
         event.preventDefault();
-        input.value = input.value + "\u2075";
+        input.value = "(" + input.value + ")" + "\u2075";
     }
 
     six.onclick = function(event) {
         event.preventDefault();
-        input.value = input.value + "\u2076";
+        input.value = "(" + input.value + ")" + "\u2076";
     }
 
     seven.onclick = function(event) {
         event.preventDefault();
-        input.value = input.value + "\u2077";
+        input.value = "(" + input.value + ")" + "\u2077";
     }
 
     eight.onclick = function(event) {
         event.preventDefault();
-        input.value = input.value + "\u2078";
+        input.value = "(" + input.value + ")" + "\u2078";
     }
 
     nine.onclick = function(event) {
         event.preventDefault();
-        input.value = input.value + "\u2079";
+        input.value = "(" + input.value  + ")" + "\u2079";
     }
 
     zero.onclick = function(event) {
         event.preventDefault();
-        input.value = input.value + "\u2070";
+        input.value = "(" + input.value + ")" + "\u2070";
     }
 }
 y_to_x.onclick = function(event) {
@@ -252,6 +252,16 @@ calculate.onclick = function(event) {
     event.preventDefault();
     input.value = input.value.replaceAll("x", "*");
     input.value = input.value.replaceAll("\u00B2", "**2");
+    input.value = input.value.replaceAll("\u00B3", "**3");
+    input.value = input.value.replaceAll("\u2074", "**4");
+    input.value = input.value.replaceAll("\u2075", "**5");
+    input.value = input.value.replaceAll("\u2076", "**6");
+    input.value = input.value.replaceAll("\u2077", "**7");
+    input.value = input.value.replaceAll("\u2078", "**8");
+    input.value = input.value.replaceAll("\u2079", "**9");
+    input.value = input.value.replaceAll("\u2070", "**0");
+    input.value = input.value.replaceAll("\u221B", "Math.cbrt");
+    input.value = input.value.replaceAll("\u221A", "Math.sqrt");
     input.value = eval(input.value);
     input.value.load();
 }
