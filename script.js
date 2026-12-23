@@ -124,12 +124,12 @@ multiply.onclick = function(event) {
 
 square.onclick = function(event) {
     event.preventDefault();
-    input.value = input.value + "\u00B2"; 
+    input.value = "(" + input.value + ")" + "\u00B2"; 
 }
 
 cube.onclick = function(event) {
     event.preventDefault();
-    input.value = input.value + "\u00B3";
+    input.value ="(" + input.value + ")" + "\u00B3";
 }
 
 cubeRoot.onclick = function(event) {
@@ -250,7 +250,8 @@ function changeButtons() {
 
 calculate.onclick = function(event) {
     event.preventDefault();
+    input.value = input.value.replaceAll("x", "*");
+    input.value = input.value.replaceAll("\u00B2", "**2");
     input.value = eval(input.value);
     input.value.load();
-
 }
