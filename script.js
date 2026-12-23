@@ -252,9 +252,14 @@ function changeButtons() {
 calculate.onclick = function(event) {
     event.preventDefault();
     let equation = input.value;
+    let parentheses = ""
     for (letter of equation) {
         if (letter == "(") {
-            if (letter == "")
+
+        }
+        if (letter == ")") {
+                let value = parentheses;
+                
         }
     }
 }
