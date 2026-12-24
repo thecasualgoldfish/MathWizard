@@ -253,16 +253,18 @@ function changeButtons() {
         }
     }
 }
-let total = 0;
-function factorial(num) {
-    if (iteration == 1) {
-        total = num;
+let total = 1;
+function factorialCall(num, total) {
+    if (num < 0) {
+        return undefined;
     }
-    if (num == 1) {
-        return total
+    if (num == 0) {
+        return total;
     }
     else {
-        total = total * (num);
+        total = total * num;
+        num--;
+        return factorial(num, total);
     }
 }
 calculate.onclick = function(event) {
@@ -279,6 +281,7 @@ calculate.onclick = function(event) {
     input.value = input.value.replaceAll("\u2070", "**0");
     input.value = input.value.replaceAll("\u221B", "Math.cbrt");
     input.value = input.value.replaceAll("\u221A", "Math.sqrt");
+    
     input.value = eval(input.value);
-    input.value.load();
+
 }
