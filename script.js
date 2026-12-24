@@ -254,14 +254,15 @@ function changeButtons() {
     }
 }
 let total = 0;
-function factorial(num, total) {
+function factorial(num) {
+    if (iteration == 1) {
+        total = num;
+    }
     if (num == 1) {
-        return total * num;
+        return total
     }
     else {
-        total = num * total;
-        num--;
-        factorial(num, total);
+        total = total * (num);
     }
 }
 calculate.onclick = function(event) {
