@@ -253,7 +253,17 @@ function changeButtons() {
         }
     }
 }
-
+let total = 0;
+function factorial(num, total) {
+    if (num == 1) {
+        return total * num;
+    }
+    else {
+        total = num * total;
+        num--;
+        factorial(num, total);
+    }
+}
 calculate.onclick = function(event) {
     event.preventDefault();
     input.value = input.value.replaceAll("x", "*");
