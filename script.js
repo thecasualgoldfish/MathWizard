@@ -31,6 +31,8 @@ let multiply = document.querySelector("#calcMultiply");
 let open = document.querySelector("#calcOpenParentheses");
 let close = document.querySelector("#calcCloseParentheses");
 let calculate = document.querySelector("#calcEnter");
+let factorial = document.querySelector("#calcFactorial");
+
 
 function addNumExponent() {
     one.onclick = function(event) {
@@ -105,6 +107,11 @@ function changeExponent() {
 plus.onclick = function(event) {
     event.preventDefault();
     input.value = input.value + "+";
+}
+
+factorial.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + "!";
 }
 
 minus.onclick = function(event) {
@@ -194,7 +201,6 @@ zero.onclick = function(event) {
 
 clear.onclick = function(event) {
     event.preventDefault();
-    let input = document.querySelector("#calcText");
     input.value = "";   
 }
 
