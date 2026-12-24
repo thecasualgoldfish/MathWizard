@@ -111,7 +111,7 @@ plus.onclick = function(event) {
 
 factorial.onclick = function(event) {
     event.preventDefault();
-    input.value = input.value + "!";
+    input.value = "(" + input.value + "!" + ")";
 }
 
 minus.onclick = function(event) {
@@ -281,7 +281,21 @@ calculate.onclick = function(event) {
     input.value = input.value.replaceAll("\u2070", "**0");
     input.value = input.value.replaceAll("\u221B", "Math.cbrt");
     input.value = input.value.replaceAll("\u221A", "Math.sqrt");
-    
+    let exclaim; 
+    for (char of equation) {
+        if (char == "!") {
+            exclaim = equation.getIndexOf(char);
+            equation = equation.replace(equation[char + 1], "");
+            equation = equation.replace(char, ", 1)");
+            for (let i = exclaim; i > 0; i--) {
+                item = equation[i];
+                if (item == "(") {
+                    equation = equation.replace(item, "factorialCall(");
+                    break; 
+                }
+            }
+        }
+    }
     input.value = eval(input.value);
 
 }
