@@ -24,24 +24,131 @@ let sqrt = document.querySelector("#calcSqrt");
 let cubeRoot = document.querySelector("#calcCubeRt");
 let square = document.querySelector("#calcSquare");
 let cube = document.querySelector("#calcCube");
+let plus = document.querySelector("#calcAdd");
+let minus = document.querySelector("#calcSubtract");
+let divide = document.querySelector("#calcDivide");
+let multiply = document.querySelector("#calcMultiply");
+let open = document.querySelector("#calcOpenParentheses");
+let close = document.querySelector("#calcCloseParentheses");
+let calculate = document.querySelector("#calcEnter");
+let factorial = document.querySelector("#calcFactorial");
+
+
+function addNumExponent() {
+    one.onclick = function(event) {
+        event.preventDefault();
+        input.value = "(" + input.value + ")" + "\u2071";
+    }
+
+    two.onclick = function(event) {
+        event.preventDefault();
+        input.value = "(" + input.value + ")" + "\u00B2";
+    }
+
+    three.onclick = function(event) {
+        event.preventDefault();
+        input.value = "(" + input.value + ")" + "\u00B3";
+    }
+
+    four.onclick = function(event) {
+        event.preventDefault();
+        input.value = "(" + input.value + ")" + "\u2074";
+    }
+
+    five.onclick = function(event) {
+        event.preventDefault();
+        input.value = "(" + input.value + ")" + "\u2075";
+    }
+
+    six.onclick = function(event) {
+        event.preventDefault();
+        input.value = "(" + input.value + ")" + "\u2076";
+    }
+
+    seven.onclick = function(event) {
+        event.preventDefault();
+        input.value = "(" + input.value + ")" + "\u2077";
+    }
+
+    eight.onclick = function(event) {
+        event.preventDefault();
+        input.value = "(" + input.value + ")" + "\u2078";
+    }
+
+    nine.onclick = function(event) {
+        event.preventDefault();
+        input.value = "(" + input.value  + ")" + "\u2079";
+    }
+
+    zero.onclick = function(event) {
+        event.preventDefault();
+        input.value = "(" + input.value + ")" + "\u2070";
+    }
+}
+y_to_x.onclick = function(event) {
+    event.preventDefault();
+    changeExponent();
+}
+
+function changeExponent() {
+  
+    let last = input.value[input.value.length - 1]  
+    if (last != "1" || last != "2" || last != "3" || last != "4" || last != "5" || last != "6" || last != "7" 
+        || last != "8" || last != "9" || last != "0" )
+    {
+        addNumExponent();
+    }
+    else {
+        input.value = input.value + 0;
+    }
+}
+
+
+plus.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + "+";
+}
+
+factorial.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + "!";
+}
+
+minus.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + "-";
+}
+
+divide.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + "/";
+}
+
+multiply.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + "x";
+}
 
 square.onclick = function(event) {
     event.preventDefault();
-    input.value = Math.pow(input.value, 2);
+    input.value = "(" + input.value + ")" + "\u00B2"; 
 }
 
 cube.onclick = function(event) {
     event.preventDefault();
-    input.value = Math.pow(input.value, 3);
+    input.value ="(" + input.value + ")" + "\u00B3";
 }
+
 cubeRoot.onclick = function(event) {
     event.preventDefault();
-    input.value = Math.cbrt(input.value);
+    input.value = "\u221B" + "(" + input.value + ")"; 
 }
+
 sqrt.onclick = function(event) {
     event.preventDefault();
-    input.value = Math.sqrt(input.value);
+    input.value = "\u221A" + "(" + input.value + ")";
 }
+
 one.onclick = function(event) {
     event.preventDefault();
     input.value = input.value + "1";
@@ -94,13 +201,22 @@ zero.onclick = function(event) {
 
 clear.onclick = function(event) {
     event.preventDefault();
-    let input = document.querySelector("#calcText");
     input.value = "";   
 }
 
 second.onclick = function(event) {
     event.preventDefault();
     changeButtons();
+}
+
+open.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + "(";
+}
+
+close.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + ")";
 }
 
 function changeButtons() {
@@ -136,4 +252,22 @@ function changeButtons() {
             changeButtons();
         }
     }
+}
+
+calculate.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value.replaceAll("x", "*");
+    input.value = input.value.replaceAll("\u00B2", "**2");
+    input.value = input.value.replaceAll("\u00B3", "**3");
+    input.value = input.value.replaceAll("\u2074", "**4");
+    input.value = input.value.replaceAll("\u2075", "**5");
+    input.value = input.value.replaceAll("\u2076", "**6");
+    input.value = input.value.replaceAll("\u2077", "**7");
+    input.value = input.value.replaceAll("\u2078", "**8");
+    input.value = input.value.replaceAll("\u2079", "**9");
+    input.value = input.value.replaceAll("\u2070", "**0");
+    input.value = input.value.replaceAll("\u221B", "Math.cbrt");
+    input.value = input.value.replaceAll("\u221A", "Math.sqrt");
+    input.value = eval(input.value);
+    input.value.load();
 }
