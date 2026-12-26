@@ -91,7 +91,6 @@ y_to_x.onclick = function(event) {
 }
 
 function changeExponent() {
-  
     let last = input.value[input.value.length - 1]  
     if (last != "1" || last != "2" || last != "3" || last != "4" || last != "5" || last != "6" || last != "7" 
         || last != "8" || last != "9" || last != "0" )
@@ -111,7 +110,7 @@ plus.onclick = function(event) {
 
 factorial.onclick = function(event) {
     event.preventDefault();
-    input.value = input.value + "!";
+    input.value = "(" + input.value + "!" + ")";
 }
 
 minus.onclick = function(event) {
@@ -253,7 +252,31 @@ function changeButtons() {
         }
     }
 }
+let total = 1;
+function factorialCall(num, total) {
+    if (num < 0) {
+        return undefined;
+    }
+    if (num == 0) {
+        return total;
+    }
+    else {
+        total = total * num;
+        num--;
+        return factorialCall(num, total);
+    }
+}
 
+// Source - https://stackoverflow.com/a/175787
+// Posted by Dan, modified by community. See post 'Timeline' for change history
+// Retrieved 2026-12-26, License - CC BY-SA 4.0
+
+function isNumeric(str) {
+  if (typeof str != "string") return false // we only process strings!  
+  return !isNaN(str) && // use type coercion to parse the _entirety_ of the string (`parseFloat` alone does not do this)...
+         !isNaN(parseFloat(str)) // ...and ensure strings of whitespace fail
+}
+ 
 calculate.onclick = function(event) {
     event.preventDefault();
     input.value = input.value.replaceAll("x", "*");
@@ -268,6 +291,32 @@ calculate.onclick = function(event) {
     input.value = input.value.replaceAll("\u2070", "**0");
     input.value = input.value.replaceAll("\u221B", "Math.cbrt");
     input.value = input.value.replaceAll("\u221A", "Math.sqrt");
+    let original = input.value;
+    let number = "";
+    let count = "1";
+    for (let char of original) {
+        if (isNumeric(char)) {
+            let firstNum = original.indexOf(char);
+            number+=char;
+            for (let i = (firstNum + 1); i < (original.length - 1); i++) {
+                if (isNumeric(original[i])) {
+                    number+=original[i];
+                }
+                else if (original[i] == "!") {
+                    if (count == 1) {
+                        input.value = input.value.replace("(" + number + "!" + ")", "factorialCall(" + number + ", 1);");
+                    }
+                    alert(number);
+                    number = "";
+                    break;
+                }
+                else {
+                    number = "";
+                    break;
+                }
+            }
+        }
+        
+    }
     input.value = eval(input.value);
-    input.value.load();
 }
