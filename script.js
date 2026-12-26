@@ -149,49 +149,51 @@ sqrt.onclick = function(event) {
     input.value = "\u221A" + "(" + input.value + ")";
 }
 
-one.onclick = function(event) {
-    event.preventDefault();
-    input.value = input.value + "1";
-}
+function numClick() {
+    one.onclick = function(event) {
+        event.preventDefault();
+        input.value = input.value + "1";
+    }
 
-two.onclick = function(event) {
-    event.preventDefault();
-    input.value = input.value + "2";
-}
+    two.onclick = function(event) {
+        event.preventDefault();
+        input.value = input.value + "2";
+    }
 
-three.onclick = function(event) {
-    event.preventDefault();
-    input.value = input.value + "3";
-}
+    three.onclick = function(event) {
+        event.preventDefault();
+        input.value = input.value + "3";
+    }
 
-four.onclick = function(event) {
-    event.preventDefault();
-    input.value = input.value + "4";
-}
+    four.onclick = function(event) {
+        event.preventDefault();
+        input.value = input.value + "4";
+    }
 
-five.onclick = function(event) {
-    event.preventDefault();
-    input.value = input.value + "5";
-}
+    five.onclick = function(event) {
+        event.preventDefault();
+        input.value = input.value + "5";
+    }
 
-six.onclick = function(event) {
-    event.preventDefault();
-    input.value = input.value + "6";
-}
+    six.onclick = function(event) {
+        event.preventDefault();
+        input.value = input.value + "6";
+    }
 
-seven.onclick = function(event) {
-    event.preventDefault();
-    input.value = input.value + "7";
-}
+    seven.onclick = function(event) {
+        event.preventDefault();
+        input.value = input.value + "7";
+    }
 
-eight.onclick = function(event) {
-    event.preventDefault();
-    input.value = input.value + "8";
-}
+    eight.onclick = function(event) {
+        event.preventDefault();
+        input.value = input.value + "8";
+    }
 
-nine.onclick = function(event) {
-    event.preventDefault();
-    input.value = input.value + "9";
+    nine.onclick = function(event) {
+        event.preventDefault();
+        input.value = input.value + "9";
+    }
 }
 
 zero.onclick = function(event) {
@@ -294,6 +296,7 @@ calculate.onclick = function(event) {
     input.value = input.value.replaceAll("\u221A", "Math.sqrt");
     let original = input.value;
     let number = "";
+    let count = "1";
     for (let char of original) {
         if (isNumeric(char)) {
             let firstNum = original.indexOf(char);
@@ -303,7 +306,9 @@ calculate.onclick = function(event) {
                     number+=original[i];
                 }
                 else if (original[i] == "!") {
-                    input.value = input.value.replace("(" + number + "!" + ")", "factorialCall(" + number + ", 1);");
+                    if (count == 1) {
+                        input.value = input.value.replace("(" + number + "!" + ")", "factorialCall(" + number + ", 1);");
+                    }
                     alert(number);
                     number = "";
                     break;
