@@ -281,21 +281,26 @@ calculate.onclick = function(event) {
     input.value = input.value.replaceAll("\u2070", "**0");
     input.value = input.value.replaceAll("\u221B", "Math.cbrt");
     input.value = input.value.replaceAll("\u221A", "Math.sqrt");
-    let exclaim;
-    for (char of input.value) {
-        if (char == "!") {
-            exclaim = input.value.indexOf(char);
-            input.value = input.value.replace(input.value[exclaim + 1], "");
-            input.value = input.value.replace(char, ", 1);");
-            for (let i = exclaim; i > 0; i--) {
-                item = input.value[i];
-                if (item == "(") {
-                    input.value = input.value.replace(item, "factorialCall(");
-                    break; 
+    let original = input.value;
+    let number = "";
+    for (char of original) {
+        if (isNumeric(char)) {
+            let firstNum = original.indexOf(char);
+            number+=char;
+            for (let i = firstNum; i < (original.length - 1); i++) {
+                if (isNumeric(original[i])) {
+                    number+=char;
+                }
+                else if (original[i] == "!") {
+                    input.value = input.value.replace("(" + number + "!" + ")", "factorialCall(" + number + ", 1);");
+                    break;
+                }
+                else {
+                    break;
                 }
             }
         }
+        
     }
-    input.value = factorialCall(4 , 1);
 
 }
