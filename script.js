@@ -267,6 +267,17 @@ function factorialCall(num, total) {
         return factorialCall(num, total);
     }
 }
+
+// Source - https://stackoverflow.com/a/175787
+// Posted by Dan, modified by community. See post 'Timeline' for change history
+// Retrieved 2026-12-26, License - CC BY-SA 4.0
+
+function isNumeric(str) {
+  if (typeof str != "string") return false // we only process strings!  
+  return !isNaN(str) && // use type coercion to parse the _entirety_ of the string (`parseFloat` alone does not do this)...
+         !isNaN(parseFloat(str)) // ...and ensure strings of whitespace fail
+}
+ 
 calculate.onclick = function(event) {
     event.preventDefault();
     input.value = input.value.replaceAll("x", "*");
@@ -283,24 +294,27 @@ calculate.onclick = function(event) {
     input.value = input.value.replaceAll("\u221A", "Math.sqrt");
     let original = input.value;
     let number = "";
-    for (char of original) {
+    for (let char of original) {
         if (isNumeric(char)) {
             let firstNum = original.indexOf(char);
             number+=char;
-            for (let i = firstNum; i < (original.length - 1); i++) {
+            for (let i = (firstNum + 1); i < (original.length - 1); i++) {
                 if (isNumeric(original[i])) {
-                    number+=char;
+                    number+=original[i];
                 }
                 else if (original[i] == "!") {
                     input.value = input.value.replace("(" + number + "!" + ")", "factorialCall(" + number + ", 1);");
+                    alert(number);
+                    number = "";
                     break;
                 }
                 else {
+                    number = "";
                     break;
                 }
             }
         }
         
     }
-
+    input.value = eval(input.value);
 }
