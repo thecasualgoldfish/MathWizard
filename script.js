@@ -91,7 +91,6 @@ y_to_x.onclick = function(event) {
 }
 
 function changeExponent() {
-  
     let last = input.value[input.value.length - 1]  
     if (last != "1" || last != "2" || last != "3" || last != "4" || last != "5" || last != "6" || last != "7" 
         || last != "8" || last != "9" || last != "0" )
@@ -149,51 +148,49 @@ sqrt.onclick = function(event) {
     input.value = "\u221A" + "(" + input.value + ")";
 }
 
-function numClick() {
-    one.onclick = function(event) {
-        event.preventDefault();
-        input.value = input.value + "1";
-    }
+one.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + "1";
+}
 
-    two.onclick = function(event) {
-        event.preventDefault();
-        input.value = input.value + "2";
-    }
+two.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + "2";
+}
 
-    three.onclick = function(event) {
-        event.preventDefault();
-        input.value = input.value + "3";
-    }
+three.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + "3";
+}
 
-    four.onclick = function(event) {
-        event.preventDefault();
-        input.value = input.value + "4";
-    }
+four.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + "4";
+}
 
-    five.onclick = function(event) {
-        event.preventDefault();
-        input.value = input.value + "5";
-    }
+five.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + "5";
+}
 
-    six.onclick = function(event) {
-        event.preventDefault();
-        input.value = input.value + "6";
-    }
+six.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + "6";
+}
 
-    seven.onclick = function(event) {
-        event.preventDefault();
-        input.value = input.value + "7";
-    }
+seven.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + "7";
+}
 
-    eight.onclick = function(event) {
-        event.preventDefault();
-        input.value = input.value + "8";
-    }
+eight.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + "8";
+}
 
-    nine.onclick = function(event) {
-        event.preventDefault();
-        input.value = input.value + "9";
-    }
+nine.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + "9";
 }
 
 zero.onclick = function(event) {
