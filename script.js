@@ -32,6 +32,7 @@ let open = document.querySelector("#calcOpenParentheses");
 let close = document.querySelector("#calcCloseParentheses");
 let calculate = document.querySelector("#calcEnter");
 let factorial = document.querySelector("#calcFactorial");
+let numbers = document.querySelectorAll(".number");
 
 
 function addNumExponent() {
@@ -110,8 +111,21 @@ plus.onclick = function(event) {
 
 factorial.onclick = function(event) {
     event.preventDefault();
-    input.value = "(" + input.value + "!" + ")";
+    input.value = input.value + "!";
+    numbers.forEach(function(button) { // used ai to figure out how to add event listener since ive never done before
+        button.addEventListener("click", function(event) {
+            event.preventDefault();
+            input.value = input.value + "x";
+            factorial.onclick = function(event) {
+            event.preventDefault();
+            input.value = input.value + "!";
+        }
+        });
+    });
+        
+       
 }
+
 
 minus.onclick = function(event) {
     event.preventDefault();
