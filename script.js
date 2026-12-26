@@ -100,6 +100,7 @@ function changeExponent() {
     }
     else {
         input.value = input.value + 0;
+    }
 }
 
 
@@ -110,12 +111,11 @@ plus.onclick = function(event) {
 
 factorial.onclick = function(event) {
     event.preventDefault();
-    input.value = input.value + "!";
-    
-    };
+    input.value = input.value + "!";    
+};
         
        
-}
+
 
 
 minus.onclick = function(event) {
@@ -152,10 +152,17 @@ sqrt.onclick = function(event) {
     event.preventDefault();
     input.value = "\u221A" + "(" + input.value + ")";
 }
+
 numbers.forEach(function(button) { // used ai to figure out how to add event listener since ive never done before
     button.addEventListener("click", function(event) {
         event.preventDefault();
-        input.value = input.value + button.textContent.trim();
+        if (input.value[input.value.length - 1] == "!") {
+            input.value = input.value + "x" + button.textContent.trim();
+        }
+        else {
+            input.value = input.value + button.textContent.trim();
+        }
+
     });
 });
 
@@ -240,33 +247,30 @@ function isNumeric(str) {
  
 calculate.onclick = function(event) {
     event.preventDefault();
-    input.value = input.value.replaceAll("x", "*");
-    input.value = input.value.replaceAll("\u00B2", "**2");
-    input.value = input.value.replaceAll("\u00B3", "**3");
-    input.value = input.value.replaceAll("\u2074", "**4");
-    input.value = input.value.replaceAll("\u2075", "**5");
-    input.value = input.value.replaceAll("\u2076", "**6");
-    input.value = input.value.replaceAll("\u2077", "**7");
-    input.value = input.value.replaceAll("\u2078", "**8");
-    input.value = input.value.replaceAll("\u2079", "**9");
-    input.value = input.value.replaceAll("\u2070", "**0");
+    input.value = input.value.replaceAll("x", " * ");
+    input.value = input.value.replaceAll("\u00B2", "**2 ");
+    input.value = input.value.replaceAll("\u00B3", "**3 ");
+    input.value = input.value.replaceAll("\u2074", "**4 ");
+    input.value = input.value.replaceAll("\u2075", "**5 ");
+    input.value = input.value.replaceAll("\u2076", "**6 ");
+    input.value = input.value.replaceAll("\u2077", "**7 ");
+    input.value = input.value.replaceAll("\u2078", "**8 ");
+    input.value = input.value.replaceAll("\u2079", "**9 ");
+    input.value = input.value.replaceAll("\u2070", "**0 ");
     input.value = input.value.replaceAll("\u221B", "Math.cbrt");
     input.value = input.value.replaceAll("\u221A", "Math.sqrt");
     let original = input.value;
     let number = "";
-    let count = "1";
     for (let char of original) {
         if (isNumeric(char)) {
             let firstNum = original.indexOf(char);
             number+=char;
-            for (let i = (firstNum + 1); i < (original.length - 1); i++) {
+            for (let i = (firstNum + 1); i < (original.length); i++) {
                 if (isNumeric(original[i])) {
                     number+=original[i];
                 }
                 else if (original[i] == "!") {
-                    if (count == 1) {
-                        input.value = input.value.replace("(" + number + "!" + ")", "factorialCall(" + number + ", 1);");
-                    }
+                    input.value = input.value.replace(number + "!", "factorialCall(" + number + ", 1)");
                     alert(number);
                     number = "";
                     break;
