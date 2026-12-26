@@ -100,7 +100,6 @@ function changeExponent() {
     }
     else {
         input.value = input.value + 0;
-    }
 }
 
 
@@ -112,16 +111,8 @@ plus.onclick = function(event) {
 factorial.onclick = function(event) {
     event.preventDefault();
     input.value = input.value + "!";
-    numbers.forEach(function(button) { // used ai to figure out how to add event listener since ive never done before
-        button.addEventListener("click", function(event) {
-            event.preventDefault();
-            input.value = input.value + "x";
-            factorial.onclick = function(event) {
-            event.preventDefault();
-            input.value = input.value + "!";
-        }
-        });
-    });
+    
+    };
         
        
 }
@@ -161,56 +152,12 @@ sqrt.onclick = function(event) {
     event.preventDefault();
     input.value = "\u221A" + "(" + input.value + ")";
 }
-
-one.onclick = function(event) {
-    event.preventDefault();
-    input.value = input.value + "1";
-}
-
-two.onclick = function(event) {
-    event.preventDefault();
-    input.value = input.value + "2";
-}
-
-three.onclick = function(event) {
-    event.preventDefault();
-    input.value = input.value + "3";
-}
-
-four.onclick = function(event) {
-    event.preventDefault();
-    input.value = input.value + "4";
-}
-
-five.onclick = function(event) {
-    event.preventDefault();
-    input.value = input.value + "5";
-}
-
-six.onclick = function(event) {
-    event.preventDefault();
-    input.value = input.value + "6";
-}
-
-seven.onclick = function(event) {
-    event.preventDefault();
-    input.value = input.value + "7";
-}
-
-eight.onclick = function(event) {
-    event.preventDefault();
-    input.value = input.value + "8";
-}
-
-nine.onclick = function(event) {
-    event.preventDefault();
-    input.value = input.value + "9";
-}
-
-zero.onclick = function(event) {
-    event.preventDefault();
-    input.value = input.value + "0";
-}
+numbers.forEach(function(button) { // used ai to figure out how to add event listener since ive never done before
+    button.addEventListener("click", function(event) {
+        event.preventDefault();
+        input.value = input.value + button.textContent.trim();
+    });
+});
 
 clear.onclick = function(event) {
     event.preventDefault();
