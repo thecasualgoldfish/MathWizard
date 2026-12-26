@@ -264,7 +264,7 @@ function factorialCall(num, total) {
     else {
         total = total * num;
         num--;
-        return factorial(num, total);
+        return factorialCall(num, total);
     }
 }
 calculate.onclick = function(event) {
@@ -281,21 +281,21 @@ calculate.onclick = function(event) {
     input.value = input.value.replaceAll("\u2070", "**0");
     input.value = input.value.replaceAll("\u221B", "Math.cbrt");
     input.value = input.value.replaceAll("\u221A", "Math.sqrt");
-    let exclaim; 
-    for (char of equation) {
+    let exclaim;
+    for (char of input.value) {
         if (char == "!") {
-            exclaim = equation.getIndexOf(char);
-            equation = equation.replace(equation[char + 1], "");
-            equation = equation.replace(char, ", 1)");
+            exclaim = input.value.indexOf(char);
+            input.value = input.value.replace(input.value[exclaim + 1], "");
+            input.value = input.value.replace(char, ", 1);");
             for (let i = exclaim; i > 0; i--) {
-                item = equation[i];
+                item = input.value[i];
                 if (item == "(") {
-                    equation = equation.replace(item, "factorialCall(");
+                    input.value = input.value.replace(item, "factorialCall(");
                     break; 
                 }
             }
         }
     }
-    input.value = eval(input.value);
+    input.value = factorialCall(4 , 1);
 
 }
