@@ -58,7 +58,7 @@ body {
     border-radius: 12px;
 }
 
-#calcSqrt, #calcMultiply, #calcOne, #calcSix, #calcSquare, #calcOpenParentheses {
+#calcSqrt, #calcMultiply, #calcOne, #calcSix, #calcSquare, #calcOpenParentheses, #calcDecimal {
     margin-top: 10px;
     width: 50px;
     margin-left: 16px;
