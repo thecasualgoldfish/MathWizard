@@ -38,10 +38,6 @@ let secondbut = true;
 
 y_to_x.onclick = function(event) {
     event.preventDefault();
-    changeExponent();
-}
-
-function changeExponent() {
     let last = input.value[input.value.length - 1];
     if (isNumeric(last)) {
         exponent = true;
@@ -52,6 +48,18 @@ function changeExponent() {
     }
 }
 
+
+sin.onclick = function(event) {
+    input.value = Math.sin(eval(input.value));
+}
+
+cos.onclick = function(event) {
+    input.value = Math.cos(eval(input.value));
+}
+
+tan.onclick = function(event) {
+    input.value = Math.tan(eval(input.value));
+}
 
 plus.onclick = function(event) {
     event.preventDefault();
