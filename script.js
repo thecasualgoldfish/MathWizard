@@ -34,6 +34,7 @@ let close = document.querySelector("#calcCloseParentheses");
 let calculate = document.querySelector("#calcEnter");
 let factorial = document.querySelector("#calcFactorial");
 let numbers = document.querySelectorAll(".number");
+let decimal = document.querySelector("#calcDecimal");
 let exponent = false;
 let secondbut = true;
 let done = false;
@@ -50,6 +51,10 @@ y_to_x.onclick = function(event) {
     }
 }
 
+decimal.onclick = function(event) {
+    event.preventDefault();
+    input.value = input.value + ".";
+}
 
 sin.onclick = function(event) {
     event.preventDefault();
@@ -275,5 +280,15 @@ calculate.onclick = function(event) {
         
     }
     input.value = eval(input.value);
-    input.value = input.value.replaceAll("NaN", "Math Error");
+    if (input.value == "NaN" || input.value == "Undefined") {
+        input.value = input.value.replaceAll("NaN", "Math Error");
+    }
+    else if (isNumeric(input.value)){
+
+    }
+    else {
+        input.value = "";
+    }
+        
+
 }
