@@ -1,5 +1,6 @@
 let theme = document.querySelector("#theme-button");
 theme.onclick = function(event) {
+    event.preventDefault();
     alert("Coming Soon!");
 }
 
@@ -35,6 +36,7 @@ let factorial = document.querySelector("#calcFactorial");
 let numbers = document.querySelectorAll(".number");
 let exponent = false;
 let secondbut = true;
+let done = false;
 
 y_to_x.onclick = function(event) {
     event.preventDefault();
@@ -51,17 +53,35 @@ y_to_x.onclick = function(event) {
 
 sin.onclick = function(event) {
     event.preventDefault();
-    input.value = "sin(" + eval(input.value) + ")"
+    if (secondbut == true) {
+        input.value = "sin(" + eval(input.value) + ")";
+    }
+    else {
+        input.value = "sin\u207B\u00B9(" + eval(input.value) + ")";
+    }
+    done = true;
 }
 
 cos.onclick = function(event) {
     event.preventDefault();
-    input.value = "cos(" + eval(input.value) + ")";
+    if (secondbut == true) {
+        input.value = "cos(" + eval(input.value) + ")";
+    }
+    else {
+        input.value = "cos\u207B\u00B9(" + eval(input.value) + ")";
+    }
+    done = true;
 }
 
 tan.onclick = function(event) {
     event.preventDefault();
-    input.value = "tan(" + eval(input.value) + ")";
+    if (secondbut == true) {
+        input.value = "tan(" + eval(input.value) + ")";
+    }
+    else {
+        input.value =  "tan\u207B\u00B9(" + eval(input.value) + ")";
+    }
+    done = true; 
 }
 
 plus.onclick = function(event) {
@@ -134,6 +154,7 @@ clear.onclick = function(event) {
     event.preventDefault();
     input.value = "";   
     exponent = false;
+    done = false;
 
 }
 
@@ -151,7 +172,7 @@ close.onclick = function(event) {
 
 second.onclick = function(event) {
     event.preventDefault();
-    if (secondbut) {
+    if (secondbut && done == false) {
         y_to_x.textContent = "e\u02E3";
         sin.textContent = "sin\u207B\u00B9";
         cos.textContent = "cos\u207B\u00B9";
@@ -163,7 +184,7 @@ second.onclick = function(event) {
         
     }
 
-    else {
+    else if (secondbut == false && done == false) {
         y_to_x.textContent = "y\u02E3";
         sin.textContent = "sin";
         cos.textContent = "cos";
@@ -172,6 +193,8 @@ second.onclick = function(event) {
         cos.style.fontSize = "30px";
         tan.style.fontSize = "30px";
         secondbut=true;
+    }
+    else {
 
     }
 }
@@ -203,6 +226,16 @@ function isNumeric(str) {
  
 calculate.onclick = function(event) {
     event.preventDefault();
+    if (secondbut == true) {
+        input.value = input.value.replaceAll("sin", "Math.sin");
+        input.value = input.value.replaceAll("cos", "Math.cos");
+        input.value = input.value.replaceAll("tan", "Math.tan");
+    }
+    else {
+        input.value = input.value.replaceAll("tan\u207B\u00B9", "Math.atan");
+        input.value = input.value.replaceAll("sin\u207B\u00B9", "Math.asin");
+        input.value = input.value.replaceAll("cos\u207B\u00B9", "Math.acos");
+    }
     input.value = input.value.replaceAll("x", " * ");
     input.value = input.value.replaceAll("\u00B9", "**1 ");
     input.value = input.value.replaceAll("\u00B2", "**2 ");
@@ -216,9 +249,6 @@ calculate.onclick = function(event) {
     input.value = input.value.replaceAll("\u2070", "**0 ");
     input.value = input.value.replaceAll("\u221B", "Math.cbrt");
     input.value = input.value.replaceAll("\u221A", "Math.sqrt");
-    input.value = input.value.replaceAll("sin", "Math.sin");
-    input.value = input.value.replaceAll("cos", "Math.cos");
-    input.value = input.value.replaceAll("tan", "Math.tan");
 
     let original = input.value;
     let number = "";
@@ -245,4 +275,5 @@ calculate.onclick = function(event) {
         
     }
     input.value = eval(input.value);
+    input.value = input.value.replaceAll("NaN", "Math Error");
 }
