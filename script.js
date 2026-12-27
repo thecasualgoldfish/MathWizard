@@ -35,7 +35,9 @@ let calculate = document.querySelector("#calcEnter");
 let factorial = document.querySelector("#calcFactorial");
 let numbers = document.querySelectorAll(".number");
 let decimal = document.querySelector("#calcDecimal");
+let y_root_x = document.querySelector("#calcYrootX")
 let exponent = false;
+let root = false;
 let secondbut = true;
 let done = false;
 
@@ -51,6 +53,17 @@ y_to_x.onclick = function(event) {
     }
 }
 
+y_root_x.onclick = function(event) {
+    event.preventDefault();
+    let last = input.value[input.value.length - 1];
+    if (isNumeric(last)) {
+        root = true;
+    }
+    else {
+        input.value = input.value + "0";
+        root = true;
+    }
+}
 decimal.onclick = function(event) {
     event.preventDefault();
     input.value = input.value + ".";
@@ -138,12 +151,28 @@ sqrt.onclick = function(event) {
 }
 
 let exponents = ["\u2070", "\u00B9", "\u00B2", "\u00B3", "\u2074", "\u2075", "\u2076", "\u2077", "\u2078", "\u2079"];
+let roots = [
+    "",                  // 0 (unused)
+    "\u00B9\u221A",      // 1: ¹√
+    "\u00B2\u221A",      // 2: ²√
+    "\u00B3\u221A",      // 3: ³√
+    "\u2074\u221A",      // 4: ⁴√
+    "\u2075\u221A",      // 5: ⁵√
+    "\u2076\u221A",      // 6: ⁶√
+    "\u2077\u221A",      // 7: ⁷√
+    "\u2078\u221A",      // 8: ⁸√
+    "\u2079\u221A"       // 9: ⁹√
+]; // AI generated to retrieve the symbols that will be printed 
+
 numbers.forEach(function(button) { // used ai to figure out how to add event listener since ive never done before
     button.addEventListener("click", function(event) {
         event.preventDefault();
         if (exponent) {
             input.value = "(" + input.value + ")" + exponents[Number(button.textContent.trim())];
             exponent = false;
+        }
+        else if (root) {
+            input.value =  roots[Number(button.textContent.trim())] + "(" + input.value + ")";
         }
         else if (input.value[input.value.length - 1] == "!") {
             input.value = input.value + "x" + button.textContent.trim();
@@ -280,15 +309,4 @@ calculate.onclick = function(event) {
         
     }
     input.value = eval(input.value);
-    if (input.value == "NaN" || input.value == "Undefined") {
-        input.value = input.value.replaceAll("NaN", "Math Error");
-    }
-    else if (isNumeric(input.value)){
-
-    }
-    else {
-        input.value = "";
-    }
-        
-
 }
