@@ -34,6 +34,7 @@ let calculate = document.querySelector("#calcEnter");
 let factorial = document.querySelector("#calcFactorial");
 let numbers = document.querySelectorAll(".number");
 let exponent = false;
+let secondbut = true;
 
 y_to_x.onclick = function(event) {
     event.preventDefault();
@@ -125,10 +126,6 @@ clear.onclick = function(event) {
 
 }
 
-second.onclick = function(event) {
-    event.preventDefault();
-    changeButtons();
-}
 
 open.onclick = function(event) {
     event.preventDefault();
@@ -140,40 +137,34 @@ close.onclick = function(event) {
     input.value = input.value + ")";
 }
 
-function changeButtons() {
-    second.onclick = function(event) {
-        event.preventDefault();
-        y_to_x.id = "e_to_x";
-        sin.id = "inSin";
-        cos.id = "inCos";
-        tan.id = "inTan";
-        second.id = "first";
-        e_to_x.textContent = "e\u02E3";
-        inSin.textContent = "sin\u207B\u00B9";
-        inCos.textContent = "cos\u207B\u00B9";
-        inTan.textContent = "tan\u207B\u00B9";
-        inSin.style.fontSize = "20px";
-        inCos.style.fontSize = "20px";
-        inTan.style.fontSize = "20px";
-        let first = document.querySelector("#first");
-        first.onclick = function(event) {
-            event.preventDefault();
-            e_to_x.id = "calcYtoX";
-            inSin.id = "calcSin";
-            inCos.id = "calcCos";
-            inTan.id = "calcTan";
-            first.id = "second";
-            calcYtoX.textContent = "y\u02E3";
-            calcSin.textContent = "sin";
-            calcCos.textContent = "cos";
-            calcTan.textContent = "tan";
-            calcSin.style.fontSize = "30px";
-            calcCos.style.fontSize = "30px";
-            calcTan.style.fontSize = "30px";
-            changeButtons();
-        }
+
+second.onclick = function(event) {
+    event.preventDefault();
+    if (secondbut) {
+        y_to_x.textContent = "e\u02E3";
+        sin.textContent = "sin\u207B\u00B9";
+        cos.textContent = "cos\u207B\u00B9";
+        tan.textContent = "tan\u207B\u00B9";
+        sin.style.fontSize = "20px";
+        cos.style.fontSize = "20px";
+        tan.style.fontSize = "20px";
+        secondbut = false;
+        
+    }
+
+    else {
+        y_to_x.textContent = "y\u02E3";
+        sin.textContent = "sin";
+        cos.textContent = "cos";
+        tan.textContent = "tan";
+        sin.style.fontSize = "30px";
+        cos.style.fontSize = "30px";
+        tan.style.fontSize = "30px";
+        secondbut=true;
+
     }
 }
+
 
 function factorialCall(num, total) {
     if (num < 0) {
