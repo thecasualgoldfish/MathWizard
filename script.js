@@ -189,6 +189,7 @@ clear.onclick = function(event) {
     input.value = "";   
     exponent = false;
     done = false;
+    root = false;
 
 }
 
@@ -270,6 +271,35 @@ calculate.onclick = function(event) {
         input.value = input.value.replaceAll("sin\u207B\u00B9", "Math.asin");
         input.value = input.value.replaceAll("cos\u207B\u00B9", "Math.acos");
     }
+    let original = input.value;
+    let number = "";
+    for (let char of original) {
+        if (isNumeric(char)) {
+            let firstNum = original.indexOf(char);
+            number+=char;
+            for (let i = (firstNum + 1); i < (original.length); i++) {
+                if (isNumeric(original[i])) {
+                    number+=original[i];
+                }
+                else if (original[i] == ")") {
+                    if (original[firstNum - 2] == "\u221A") {
+                        input.value = input.value.replace("\u221A(" + number, "Math.pow(" + number + ", 1/" + "root");
+                        number = "";
+                        break;
+                    }
+                }
+                else if (original[i] == "!") {
+                    input.value = input.value.replace(number + "!", "factorialCall(" + number + ", 1)");
+                    number = "";
+                    break;
+                }
+                else {
+                    number = "";
+                    break;
+                }
+            }
+        }
+    }
     input.value = input.value.replaceAll("x", " * ");
     input.value = input.value.replaceAll("\u00B9", "**1 ");
     input.value = input.value.replaceAll("\u00B2", "**2 ");
@@ -284,29 +314,5 @@ calculate.onclick = function(event) {
     input.value = input.value.replaceAll("\u221B", "Math.cbrt");
     input.value = input.value.replaceAll("\u221A", "Math.sqrt");
 
-    let original = input.value;
-    let number = "";
-    for (let char of original) {
-        if (isNumeric(char)) {
-            let firstNum = original.indexOf(char);
-            number+=char;
-            for (let i = (firstNum + 1); i < (original.length); i++) {
-                if (isNumeric(original[i])) {
-                    number+=original[i];
-                }
-                else if (original[i] == "!") {
-                    input.value = input.value.replace(number + "!", "factorialCall(" + number + ", 1)");
-                    alert(number);
-                    number = "";
-                    break;
-                }
-                else {
-                    number = "";
-                    break;
-                }
-            }
-        }
-        
-    }
     input.value = eval(input.value);
 }
