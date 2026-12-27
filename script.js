@@ -50,15 +50,18 @@ y_to_x.onclick = function(event) {
 
 
 sin.onclick = function(event) {
-    input.value = Math.sin(eval(input.value));
+    event.preventDefault();
+    input.value = "sin(" + eval(input.value) + ")"
 }
 
 cos.onclick = function(event) {
-    input.value = Math.cos(eval(input.value));
+    event.preventDefault();
+    input.value = "cos(" + eval(input.value) + ")";
 }
 
 tan.onclick = function(event) {
-    input.value = Math.tan(eval(input.value));
+    event.preventDefault();
+    input.value = "tan(" + eval(input.value) + ")";
 }
 
 plus.onclick = function(event) {
@@ -213,6 +216,10 @@ calculate.onclick = function(event) {
     input.value = input.value.replaceAll("\u2070", "**0 ");
     input.value = input.value.replaceAll("\u221B", "Math.cbrt");
     input.value = input.value.replaceAll("\u221A", "Math.sqrt");
+    input.value = input.value.replaceAll("sin", "Math.sin");
+    input.value = input.value.replaceAll("cos", "Math.cos");
+    input.value = input.value.replaceAll("tan", "Math.tan");
+
     let original = input.value;
     let number = "";
     for (let char of original) {
