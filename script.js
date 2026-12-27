@@ -33,73 +33,21 @@ let close = document.querySelector("#calcCloseParentheses");
 let calculate = document.querySelector("#calcEnter");
 let factorial = document.querySelector("#calcFactorial");
 let numbers = document.querySelectorAll(".number");
+let exponent = false;
 
-
-function addNumExponent() {
-    one.onclick = function(event) {
-        event.preventDefault();
-        input.value = "(" + input.value + ")" + "\u2071";
-    }
-
-    two.onclick = function(event) {
-        event.preventDefault();
-        input.value = "(" + input.value + ")" + "\u00B2";
-    }
-
-    three.onclick = function(event) {
-        event.preventDefault();
-        input.value = "(" + input.value + ")" + "\u00B3";
-    }
-
-    four.onclick = function(event) {
-        event.preventDefault();
-        input.value = "(" + input.value + ")" + "\u2074";
-    }
-
-    five.onclick = function(event) {
-        event.preventDefault();
-        input.value = "(" + input.value + ")" + "\u2075";
-    }
-
-    six.onclick = function(event) {
-        event.preventDefault();
-        input.value = "(" + input.value + ")" + "\u2076";
-    }
-
-    seven.onclick = function(event) {
-        event.preventDefault();
-        input.value = "(" + input.value + ")" + "\u2077";
-    }
-
-    eight.onclick = function(event) {
-        event.preventDefault();
-        input.value = "(" + input.value + ")" + "\u2078";
-    }
-
-    nine.onclick = function(event) {
-        event.preventDefault();
-        input.value = "(" + input.value  + ")" + "\u2079";
-    }
-
-    zero.onclick = function(event) {
-        event.preventDefault();
-        input.value = "(" + input.value + ")" + "\u2070";
-    }
-}
 y_to_x.onclick = function(event) {
     event.preventDefault();
     changeExponent();
 }
 
 function changeExponent() {
-    let last = input.value[input.value.length - 1]  
-    if (last != "1" || last != "2" || last != "3" || last != "4" || last != "5" || last != "6" || last != "7" 
-        || last != "8" || last != "9" || last != "0" )
-    {
-        addNumExponent();
+    let last = input.value[input.value.length - 1];
+    if (isNumeric(last)) {
+        exponent = true;
     }
     else {
-        input.value = input.value + 0;
+        input.value = input.value + "0";
+        exponent = true;
     }
 }
 
@@ -111,11 +59,10 @@ plus.onclick = function(event) {
 
 factorial.onclick = function(event) {
     event.preventDefault();
-    input.value = input.value + "!";    
-};
-        
-       
-
+    if (input.value) {
+        input.value = input.value + "!"; 
+    }
+}
 
 
 minus.onclick = function(event) {
@@ -153,10 +100,15 @@ sqrt.onclick = function(event) {
     input.value = "\u221A" + "(" + input.value + ")";
 }
 
+let exponents = ["\u2070", "\u00B9", "\u00B2", "\u00B3", "\u2074", "\u2075", "\u2076", "\u2077", "\u2078", "\u2079"];
 numbers.forEach(function(button) { // used ai to figure out how to add event listener since ive never done before
     button.addEventListener("click", function(event) {
         event.preventDefault();
-        if (input.value[input.value.length - 1] == "!") {
+        if (exponent) {
+            input.value = "(" + input.value + ")" + exponents[Number(button.textContent.trim())];
+            exponent = false;
+        }
+        else if (input.value[input.value.length - 1] == "!") {
             input.value = input.value + "x" + button.textContent.trim();
         }
         else {
@@ -169,6 +121,8 @@ numbers.forEach(function(button) { // used ai to figure out how to add event lis
 clear.onclick = function(event) {
     event.preventDefault();
     input.value = "";   
+    exponent = false;
+
 }
 
 second.onclick = function(event) {
@@ -220,7 +174,7 @@ function changeButtons() {
         }
     }
 }
-let total = 1;
+
 function factorialCall(num, total) {
     if (num < 0) {
         return undefined;
@@ -248,6 +202,7 @@ function isNumeric(str) {
 calculate.onclick = function(event) {
     event.preventDefault();
     input.value = input.value.replaceAll("x", " * ");
+    input.value = input.value.replaceAll("\u00B9", "**1 ");
     input.value = input.value.replaceAll("\u00B2", "**2 ");
     input.value = input.value.replaceAll("\u00B3", "**3 ");
     input.value = input.value.replaceAll("\u2074", "**4 ");
