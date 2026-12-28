@@ -153,17 +153,19 @@ sqrt.onclick = function(event) {
 let exponents = ["\u2070", "\u00B9", "\u00B2", "\u00B3", "\u2074", "\u2075", "\u2076", "\u2077", "\u2078", "\u2079"];
 let roots = [
     "",                  // 0 (unused)
-    "\u00B9\u221A",      // 1: ¹√
-    "\u00B2\u221A",      // 2: ²√
-    "\u00B3\u221A",      // 3: ³√
-    "\u2074\u221A",      // 4: ⁴√
-    "\u2075\u221A",      // 5: ⁵√
-    "\u2076\u221A",      // 6: ⁶√
-    "\u2077\u221A",      // 7: ⁷√
-    "\u2078\u221A",      // 8: ⁸√
-    "\u2079\u221A"       // 9: ⁹√
-]; // AI generated to retrieve the symbols that will be printed 
+    "\u00B9",      // 1: ¹√
+    "\u00B2",      // 2: ²√
+    "\u00B3",      // 3: ³√
+    "\u2074",      // 4: ⁴√
+    "\u2075",      // 5: ⁵√
+    "\u2076",      // 6: ⁶√
+    "\u2077",      // 7: ⁷√
+    "\u2078",      // 8: ⁸√
+    "\u2079"       // 9: ⁹√
+]; // List was AI generated to retrieve the symbols that will be printed 
 
+let rootval = "";
+let check = 1;
 numbers.forEach(function(button) { // used ai to figure out how to add event listener since ive never done before
     button.addEventListener("click", function(event) {
         event.preventDefault();
@@ -172,7 +174,12 @@ numbers.forEach(function(button) { // used ai to figure out how to add event lis
             exponent = false;
         }
         else if (root) {
-            input.value =  roots[Number(button.textContent.trim())] + "(" + input.value + ")";
+            if (check == 1) {
+                input.value =  roots[Number(button.textContent.trim())] + "\u221A" + "(" + input.value + ")";
+                check++;
+            }
+            rootval+=button.textContent.trim();
+
         }
         else if (input.value[input.value.length - 1] == "!") {
             input.value = input.value + "x" + button.textContent.trim();
@@ -189,6 +196,7 @@ clear.onclick = function(event) {
     input.value = "";   
     exponent = false;
     done = false;
+    root = false;
 
 }
 
@@ -283,7 +291,6 @@ calculate.onclick = function(event) {
     input.value = input.value.replaceAll("\u2070", "**0 ");
     input.value = input.value.replaceAll("\u221B", "Math.cbrt");
     input.value = input.value.replaceAll("\u221A", "Math.sqrt");
-
     let original = input.value;
     let number = "";
     for (let char of original) {
@@ -294,9 +301,15 @@ calculate.onclick = function(event) {
                 if (isNumeric(original[i])) {
                     number+=original[i];
                 }
+                // else if (original[i] == ")") {
+                //     if (original[firstNum - 1] == "\u221A") {
+                //         input.value = input.value.replace("\u221A(" + number, "Math.pow(" + number + ", 1/" + rootval);
+                //         number = "";
+                //         break;
+                //     }
+                // } // incomplete
                 else if (original[i] == "!") {
                     input.value = input.value.replace(number + "!", "factorialCall(" + number + ", 1)");
-                    alert(number);
                     number = "";
                     break;
                 }
