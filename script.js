@@ -271,6 +271,19 @@ calculate.onclick = function(event) {
         input.value = input.value.replaceAll("sin\u207B\u00B9", "Math.asin");
         input.value = input.value.replaceAll("cos\u207B\u00B9", "Math.acos");
     }
+    input.value = input.value.replaceAll("x", " * ");
+    input.value = input.value.replaceAll("\u00B9", "**1 ");
+    input.value = input.value.replaceAll("\u00B2", "**2 ");
+    input.value = input.value.replaceAll("\u00B3", "**3 ");
+    input.value = input.value.replaceAll("\u2074", "**4 ");
+    input.value = input.value.replaceAll("\u2075", "**5 ");
+    input.value = input.value.replaceAll("\u2076", "**6 ");
+    input.value = input.value.replaceAll("\u2077", "**7 ");
+    input.value = input.value.replaceAll("\u2078", "**8 ");
+    input.value = input.value.replaceAll("\u2079", "**9 ");
+    input.value = input.value.replaceAll("\u2070", "**0 ");
+    input.value = input.value.replaceAll("\u221B", "Math.cbrt");
+    input.value = input.value.replaceAll("\u221A", "Math.sqrt");
     let original = input.value;
     let number = "";
     for (let char of original) {
@@ -282,8 +295,8 @@ calculate.onclick = function(event) {
                     number+=original[i];
                 }
                 else if (original[i] == ")") {
-                    if (original[firstNum - 2] == "\u221A") {
-                        input.value = input.value.replace("\u221A(" + number, "Math.pow(" + number + ", 1/" + "root");
+                    if (original[firstNum - 1] == "\u221A") {
+                        input.value = input.value.replace("\u221A(" + number, "Math.pow(" + number + ", 1/" + root);
                         number = "";
                         break;
                     }
@@ -299,20 +312,8 @@ calculate.onclick = function(event) {
                 }
             }
         }
+        
     }
-    input.value = input.value.replaceAll("x", " * ");
-    input.value = input.value.replaceAll("\u00B9", "**1 ");
-    input.value = input.value.replaceAll("\u00B2", "**2 ");
-    input.value = input.value.replaceAll("\u00B3", "**3 ");
-    input.value = input.value.replaceAll("\u2074", "**4 ");
-    input.value = input.value.replaceAll("\u2075", "**5 ");
-    input.value = input.value.replaceAll("\u2076", "**6 ");
-    input.value = input.value.replaceAll("\u2077", "**7 ");
-    input.value = input.value.replaceAll("\u2078", "**8 ");
-    input.value = input.value.replaceAll("\u2079", "**9 ");
-    input.value = input.value.replaceAll("\u2070", "**0 ");
-    input.value = input.value.replaceAll("\u221B", "Math.cbrt");
-    input.value = input.value.replaceAll("\u221A", "Math.sqrt");
 
     input.value = eval(input.value);
 }
