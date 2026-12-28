@@ -38,5 +38,22 @@ Note that sin^-1 and cos^-1 will only take values between -1 and 1; any other nu
 
 * Clear Button 
 The clear button does exactly what it says! When you want to start fresh, click it to clear the screen of the calculator
-Have caution, as there is no way to revert the erasure. 
+Use caution, as there is no way to revert the erasure. 
 
+# PARTIALLY WORKING
+* Y to the X
+This button is partially functioning. As of now, you can only raise numbers up to the ninth power. To do this,
+insert the number you want to raise to a power. Then, click the y^x button and the power you want to raise it to. 
+When you are ready to calculate the value, click "Calculate". In the future, the calculator will be updated to
+apply any power. 
+
+# COMING SOON
+The Y root X function and e^x functions are both underway! These should be implemented before 2027. 
+
+This is the calculator body with an empty screen 
+<img src="front.png">
+
+This image shows the calculator with an equation ready to be calculated. It demonstrates the format that the equations
+placed inside of the screen will have.
+
+<img src="equation.png">
