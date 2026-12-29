@@ -41,6 +41,7 @@ let root = false;
 let secondbut = true;
 let done = false;
 
+
 y_to_x.onclick = function(event) {
     event.preventDefault();
     more = false;
@@ -66,6 +67,7 @@ y_root_x.onclick = function(event) {
         root = true;
     }
 }
+
 decimal.onclick = function(event) {
     event.preventDefault();
     more = false;
@@ -175,23 +177,13 @@ let exponents = {
     "\u2076": "6",
     "\u2077": "7",
     "\u2078": "8",
-    "\u2079": "9"};
-let roots = [
-    "",                  // 0 (unused)
-    "\u00B9",      // 1: ¹√
-    "\u00B2",      // 2: ²√
-    "\u00B3",      // 3: ³√
-    "\u2074",      // 4: ⁴√
-    "\u2075",      // 5: ⁵√
-    "\u2076",      // 6: ⁶√
-    "\u2077",      // 7: ⁷√
-    "\u2078",      // 8: ⁸√
-    "\u2079"       // 9: ⁹√
-]; // List was AI generated to retrieve the symbols that will be printed 
+    "\u2079": "9"
+}; // List was AI generated to retrieve the symbols that will be printed 
 
 let rootval = "";
 let check = 1;
 let more = false;
+let first = "";
 let powers = Object.keys(exponents);
 numbers.forEach(function(button) { // used ai to figure out how to add event listener since ive never done before
     button.addEventListener("click", function(event) {
@@ -207,8 +199,14 @@ numbers.forEach(function(button) { // used ai to figure out how to add event lis
         }
         else if (root) {
             if (check == 1) {
-                input.value =  roots[Number(button.textContent.trim())] + "\u221A" + "(" + input.value + ")";
+                input.value =  powers[Number(button.textContent.trim())] + "\u221A" + "(" + input.value + ")";
+                first = powers[Number(button.textContent.trim())];
                 check++;
+            }
+            else {
+                input.value = input.value.subString(0, input.value.indexOf(first)) 
+                + powers[Number(button.textContent.trim())]
+                input.value.subString(input.value.indexOf(first));
             }
             rootval+=button.textContent.trim();
 
@@ -326,19 +324,20 @@ calculate.onclick = function(event) {
                 if (isNumeric(original[i])) {
                     number+=original[i];
                 }
-                // else if (original[i] == ")") {
-                //     if (original[firstNum - 1] == "\u221A") {
-                //         input.value = input.value.replace("\u221A(" + number, "Math.pow(" + number + ", 1/" + rootval);
-                //         number = "";
-                //         break;
-                //     }
-                // } // incomplete
                 else if (powers.includes(original[i+1])) {
                     let power = "";
                     let real = "";
                     for (let idx = (i+1); i < original.length; idx++ ) {
                         if (powers.includes(original[idx])) {
                             power+=original[idx];
+                        }
+                        else if (original[idx] == "\u221A") {
+                            number = false
+                            for (numb; numb < original.length; numb++) {
+                                if (isNumeric(original[numb])) {
+                                    power+=original[numb];
+                                }
+                            }
                         }
                         else {
                             break;
