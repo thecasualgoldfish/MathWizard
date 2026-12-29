@@ -316,6 +316,7 @@ calculate.onclick = function(event) {
     input.value = input.value.replaceAll("\u221A", "Math.sqrt");
     let original = input.value;
     let number = "";
+    let check = 1;
     for (let char of original) {
         if (isNumeric(char)) {
             let firstNum = original.indexOf(char);
@@ -331,12 +332,25 @@ calculate.onclick = function(event) {
                         if (powers.includes(original[idx])) {
                             power+=original[idx];
                         }
-                        else if (original[idx] == "\u221A") {
-                            number = false
-                            for (numb; numb < original.length; numb++) {
-                                if (isNumeric(original[numb])) {
-                                    power+=original[numb];
+                        else if (original[idx] == "\u221A"){
+                            for (let numb = idx; numb < original.length; numb++) {
+                                if (isNumeric(original[numb]) && check == 1) {
+                                    number+=original[numb];
+                                    check++;
                                 }
+                                else if (!isNumeric(original[numb] && check == 1)) {
+                                    continue;
+                                }
+                                else {
+                                    break;
+                                }
+                            }
+                            for (idx = (idx - 1); idx >= 0; i--) {
+                                power+=original[idx];
+                            }
+                            for (let index = (power.length-1); index >=0; index--) {
+                                integer = original[idx];
+                                real += exponents[integer];   
                             }
                         }
                         else {
@@ -347,10 +361,17 @@ calculate.onclick = function(event) {
                         num = exponents[num];
                         real += num;
                     }
-                    input.value = input.value.replace(")" + power, "**" + real);
-                    input.value = input.value.replace("(", "");
+                    if (power) {
+                        input.value = input.value.replace(")" + power, "**" + real);
+                        input.value = input.value.replace("(" + real, "");
+                    }
+                    else if (root) {
+                        input.value = input.value.replace(power + "\u221A", "Math.pow(" + number + "," + "1/" + real);
+                    }
                     real = "";
                     power = "";
+                    number = "";
+                    integer = "";
                 }
                 else if (original[i] == "!") {
                     input.value = input.value.replace(number + "!", "factorialCall(" + number + ", 1)");
