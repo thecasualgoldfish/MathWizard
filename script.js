@@ -1,9 +1,4 @@
 let theme = document.querySelector("#theme-button");
-theme.onclick = function(event) {
-    event.preventDefault();
-    alert("Coming Soon!");
-}
-
 let second = document.querySelector("#second");
 let y_to_x = document.querySelector("#calcYtoX");
 let sin = document.querySelector("#calcSin");
@@ -41,6 +36,10 @@ let root = false;
 let secondbut = true;
 let done = false;
 
+theme.onclick = function(event) {
+    event.preventDefault();
+    alert("Coming Soon!");
+}
 
 y_to_x.onclick = function(event) {
     event.preventDefault();
@@ -178,12 +177,12 @@ let exponents = {
     "\u2077": "7",
     "\u2078": "8",
     "\u2079": "9"
-}; // List was AI generated to retrieve the symbols that will be printed 
+}; // The paths to the exponent symbols were located with the help of AI.
 
-let rootval = "";
-let check = 1;
+let check = 0;
 let more = false;
 let first = "";
+let integer; 
 let powers = Object.keys(exponents);
 numbers.forEach(function(button) { // used ai to figure out how to add event listener since ive never done before
     button.addEventListener("click", function(event) {
@@ -198,17 +197,17 @@ numbers.forEach(function(button) { // used ai to figure out how to add event lis
             }   
         }
         else if (root) {
-            if (check == 1) {
-                input.value =  powers[Number(button.textContent.trim())] + "\u221A" + "(" + input.value + ")";
+            if (check == 0) {
+                input.value = powers[Number(button.textContent.trim())] + "\u221A" + "(" + input.value + ")";
                 first = powers[Number(button.textContent.trim())];
                 check++;
             }
             else {
-                input.value = input.value.subString(0, input.value.indexOf(first)) 
-                + powers[Number(button.textContent.trim())]
-                input.value.subString(input.value.indexOf(first));
+                input.value = input.value.substring(0, check)
+                + powers[Number(button.textContent.trim())] +
+                input.value.substring(check);
+                check++;
             }
-            rootval+=button.textContent.trim();
 
         }
         else if (input.value[input.value.length - 1] == "!") {
@@ -312,8 +311,8 @@ calculate.onclick = function(event) {
         input.value = input.value.replaceAll("cos\u207B\u00B9", "Math.acos");
     }
     input.value = input.value.replaceAll("x", " * ");
-    input.value = input.value.replaceAll("\u221B", "Math.cbrt");
-    input.value = input.value.replaceAll("\u221A", "Math.sqrt");
+    // input.value = input.value.replaceAll("\u221B", "Math.cbrt");
+    // input.value = input.value.replaceAll("\u221A", "Math.sqrt");
     let original = input.value;
     let number = "";
     let check = 1;
