@@ -56,9 +56,10 @@ y_to_x.onclick = function(event) {
 
 y_root_x.onclick = function(event) {
     event.preventDefault();
+    check = 0;
     more = false;
     let last = input.value[input.value.length - 1];
-    if (isNumeric(last)) {
+    if (isNumeric(last) || last == ")") {
         root = true;
     }
     else {
@@ -223,6 +224,7 @@ numbers.forEach(function(button) { // used ai to figure out how to add event lis
 clear.onclick = function(event) {
     event.preventDefault();
     input.value = "";   
+    check=0;
     exponent = false;
     done = false;
     root = false;
@@ -316,6 +318,7 @@ calculate.onclick = function(event) {
     let original = input.value;
     let number = "";
     let check = 1;
+    let save;
     for (let char of original) {
         if (isNumeric(char)) {
             let firstNum = original.indexOf(char);
@@ -331,27 +334,6 @@ calculate.onclick = function(event) {
                         if (powers.includes(original[idx])) {
                             power+=original[idx];
                         }
-                        else if (original[idx] == "\u221A"){
-                            for (let numb = idx; numb < original.length; numb++) {
-                                if (isNumeric(original[numb]) && check == 1) {
-                                    number+=original[numb];
-                                    check++;
-                                }
-                                else if (!isNumeric(original[numb] && check == 1)) {
-                                    continue;
-                                }
-                                else {
-                                    break;
-                                }
-                            }
-                            for (idx = (idx - 1); idx >= 0; i--) {
-                                power+=original[idx];
-                            }
-                            for (let index = (power.length-1); index >=0; index--) {
-                                integer = original[idx];
-                                real += exponents[integer];   
-                            }
-                        }
                         else {
                             break;
                         }
@@ -362,20 +344,47 @@ calculate.onclick = function(event) {
                     }
                     if (power) {
                         input.value = input.value.replace(")" + power, "**" + real);
-                        input.value = input.value.replace("(" + real, "");
-                    }
-                    else if (root) {
-                        input.value = input.value.replace(power + "\u221A", "Math.pow(" + number + "," + "1/" + real);
+                        input.value = input.value.replace("(" + real, "" + real);
                     }
                     real = "";
                     power = "";
-                    number = "";
-                    integer = "";
                 }
                 else if (original[i] == "!") {
                     input.value = input.value.replace(number + "!", "factorialCall(" + number + ", 1)");
                     number = "";
                     break;
+                }
+                else if (original[idx] == "\u221A"){
+                    for (let numb = idx; numb < original.length; numb++) {
+                        if (isNumeric(original[numb]) && check < 3) {
+                            number+=original[numb];
+                            check++;
+                        }
+                        else if (!isNumeric(original[numb] && check == 1)) {
+                            continue;
+                        }
+                        else if (original[numb] != "(") {
+                            break;
+                        }
+                        else {
+                            break;
+                        }
+                    }
+                    save = idx;
+                    for (idx = (idx - 1); idx >= 0; idx--) {
+                        if (powers.includes(original[idx])) {
+                            power+=original[idx];
+                        }
+                        else {
+                            break;
+                        }
+                    }
+                    for (let index = (power.length-1); index >=0; index--) {
+                        integer = original[idx];
+                        real += exponents[integer];   
+                    }
+                    input.value = input.value.slice(idx, (original.length - 1));
+                    input.value = input.value.replace("\u221A(" + number, "Math.pow(" + num  + ", 1/" + real);
                 }
                 else {
                     number = "";
