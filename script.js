@@ -354,11 +354,13 @@ calculate.onclick = function(event) {
                     number = "";
                     break;
                 }
+            }
+        }
         else if (powers.includes(char)) {
             let firstPow = original.indexOf(char);
             power = "";
             real = "";
-            powers+=char;
+            power+=char;
             for (let i = (firstPow + 1); i < (original.length); i++) {
                 if (powers.includes(original[i])) {
                     power+=original[i];
@@ -377,18 +379,16 @@ calculate.onclick = function(event) {
                             real += num;
                         }
                         if (root) {
-                            input.value = input.value.replace(power + "\u221A(" + number + ")" + "Math.pow(" + number + ", 1/" + real);
+                            input.value = input.value.replace(power + "\u221A(" + number + ")", "Math.pow(" + number + ", 1/" + real + ")");
                         }
                         real = "";
                         power = "";
                         number = "";
-                    }
                 }
-                
             }
+                
+        }
         
     }
     input.value = eval(input.value);
-}
-}
 }
