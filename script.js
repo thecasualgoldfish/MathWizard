@@ -317,21 +317,20 @@ calculate.onclick = function(event) {
     // input.value = input.value.replaceAll("\u221A", "Math.sqrt");
     let original = input.value;
     let number = "";
-    let check = 1;
-    let save;
+    let power;
+    let real;
     for (let char of original) {
         if (isNumeric(char)) {
             let firstNum = original.indexOf(char);
             number+=char;
-    
             for (let i = (firstNum + 1); i < (original.length); i++) {
                 if (isNumeric(original[i])) {
                     number+=original[i];
                 }
                 else if (powers.includes(original[i+1])) {
-                    let power = "";
-                    let real = "";
-                    for (let idx = (i+1); i < original.length; idx++ ) {
+                    power = "";
+                    real = "";
+                    for (let idx = (i+1); idx < original.length; idx++ ) {
                         if (powers.includes(original[idx])) {
                             power+=original[idx];
                         }
@@ -347,25 +346,49 @@ calculate.onclick = function(event) {
                         input.value = input.value.replace(")" + power, "**" + real);
                         input.value = input.value.replace("(" + number, number);
                     }
-                    if (root) {
-                        input.value = input.value.slice(idx, (original.length - 1));
-                        input.value = input.value.replace(power + "\u221A(" + number, "Math.pow(" + num  + ", 1/" + real);
-                    }
                     real = "";
                     power = "";
-                    number = "";
                 }
                 else if (original[i] == "!") {
                     input.value = input.value.replace(number + "!", "factorialCall(" + number + ", 1)");
                     number = "";
                     break;
                 }
-                else if (original[firstNum - 2] == "\u221A") {
-                    
+        else if (powers.includes(char)) {
+            let firstPow = original.indexOf(char);
+            power = "";
+            real = "";
+            powers+=char;
+            for (let i = (firstPow + 1); i < (original.length); i++) {
+                if (powers.includes(original[i])) {
+                    power+=original[i];
                 }
+                else if (isNumeric(original[i+2])) {
+                        for (let idx = (i+2); idx < original.length; idx++) {
+                            if (isNumeric(original[idx])) {
+                                number+=original[idx];
+                            }
+                            else {
+                                break;
+                            }
+                        }
+                        for (num of power) {
+                            num = exponents[num];
+                            real += num;
+                        }
+                        if (root) {
+                            input.value = input.value.replace(power + "\u221A(" + number + ")" + "Math.pow(" + number + ", 1/" + real);
+                        }
+                        real = "";
+                        power = "";
+                        number = "";
+                    }
+                }
+                
             }
-        }
         
     }
     input.value = eval(input.value);
+}
+}
 }
