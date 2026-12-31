@@ -323,6 +323,7 @@ calculate.onclick = function(event) {
         if (isNumeric(char)) {
             let firstNum = original.indexOf(char);
             number+=char;
+    
             for (let i = (firstNum + 1); i < (original.length); i++) {
                 if (isNumeric(original[i])) {
                     number+=original[i];
@@ -334,21 +335,6 @@ calculate.onclick = function(event) {
                         if (powers.includes(original[idx])) {
                             power+=original[idx];
                         }
-                        else if (original[idx] == "\u221A") {
-                            save = idx;
-                            for (idx; idx < original.length; idx++) {
-                                if (isNumeric(original[idx]) && check < 3) {
-                                    number+=original[idx];
-                                    check++;
-                                }
-                                else if (!isNumeric(original[idx] && check == 1)) {
-                                    continue;
-                                }
-                                else {
-                                    break;
-                                }
-                            }    
-                        }
                         else {
                             break;
                         }
@@ -359,7 +345,7 @@ calculate.onclick = function(event) {
                     }
                     if (power) {
                         input.value = input.value.replace(")" + power, "**" + real);
-                        input.value = input.value.replace("(" + real, "" + real);
+                        input.value = input.value.replace("(" + number, number);
                     }
                     if (root) {
                         input.value = input.value.slice(idx, (original.length - 1));
@@ -373,6 +359,9 @@ calculate.onclick = function(event) {
                     input.value = input.value.replace(number + "!", "factorialCall(" + number + ", 1)");
                     number = "";
                     break;
+                }
+                else if (original[firstNum - 2] == "\u221A") {
+                    
                 }
             }
         }
