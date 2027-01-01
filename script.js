@@ -96,19 +96,12 @@ y_root_x.onclick = function(event) {
     extra = false;
 }
 
-input.oninput = function(event) {
-    event.preventDefault();
-    if (input.value[input.value.length -1] == input.value[input.value.length - 2] && !isNumeric(input.value[input.value.length - 2])) {
-        input.value = input.value - input.value[input.value.length - 1];
-    }
-}
-
 
 decimal.onclick = function(event) {
     event.preventDefault();
     more = false;
     last = input.value[input.value.length - 1];
-    if (last != ".") {
+    if (last != "." && input.value) {
         input.value = input.value + ".";
         done = true;
         exponent = false;
@@ -121,104 +114,124 @@ decimal.onclick = function(event) {
 sin.onclick = function(event) {
     event.preventDefault();
     more = false;
-    if (secondbut == true) {
-        input.value = "sin(" + eval(input.value) + ")";
+    if (input.value) {
+        if (secondbut == true) {
+            input.value = "sin(" + eval(input.value) + ")";
+        }
+        else {
+            input.value = "sin\u207B\u00B9(" + eval(input.value) + ")";
+        }
+        done = true;
+        exponent = false;
+        root = false;
+        extra = false;
     }
-    else {
-        input.value = "sin\u207B\u00B9(" + eval(input.value) + ")";
-    }
-    done = true;
-    exponent = false;
-    root = false;
-    extra = false;
 }
 
 cos.onclick = function(event) {
     event.preventDefault();
     more = false;
-    if (secondbut == true) {
-        input.value = "cos(" + eval(input.value) + ")";
+    if (input.value) {
+        if (secondbut == true) {
+            input.value = "cos(" + eval(input.value) + ")";
+        }
+        else {
+            input.value = "cos\u207B\u00B9(" + eval(input.value) + ")";
+        }
+        done = true;
+        exponent = false;
+        extra = false;
     }
-    else {
-        input.value = "cos\u207B\u00B9(" + eval(input.value) + ")";
-    }
-    done = true;
-    exponent = false;
-    extra = false;
 }
 
 tan.onclick = function(event) {
     event.preventDefault();
     more = false;
-    if (secondbut == true) {
-        input.value = "tan(" + eval(input.value) + ")";
+    if (input.value) {
+        if (secondbut == true) {
+            input.value = "tan(" + eval(input.value) + ")";
+        }
+        else {
+            input.value =  "tan\u207B\u00B9(" + eval(input.value) + ")";
+        }
+        done = true; 
+        exponent = false;
+        root = false;
+        extra = false;
     }
-    else {
-        input.value =  "tan\u207B\u00B9(" + eval(input.value) + ")";
-    }
-    done = true; 
-    exponent = false;
-    root = false;
-    extra = false;
 }
 
 plus.onclick = function(event) {
     event.preventDefault();
-    more = false;
-    input.value = input.value + "+";
-    exponent = false;
-    done = false;
-    root = false;
-    extra = false;
+    last = input.value[input.value.length - 1];
+    if (input.value && last != "+") {
+        more = false;
+        input.value = input.value + "+";
+        exponent = false;
+        done = false;
+        root = false;
+        extra = false;
+    }
 }
 
 factorial.onclick = function(event) {
     event.preventDefault();
     more = false;
-    if (input.value) {
+    last = input.value[input.value.length -1];
+    if (input.value && isNumeric(last)) {
         input.value = input.value + "!"; 
+        exponent = false;
+        done = false;
+        root = false;
+        extra = false;
     }
-    exponent = false;
-    done = false;
-    root = false;
-    extra = false;
 }
 
 
 minus.onclick = function(event) {
     event.preventDefault();
-    more = false;
-    input.value = input.value + "-";
-    exponent = false;
-    done = false;
-    root = false;
-    extra = false;
+    last = input.value[input.value.length -1];
+    if (last != "-") {
+        more = false;
+        input.value = input.value + "-";
+        exponent = false;
+        done = false;
+        root = false;
+        extra = false;
+    }
 }
 
 divide.onclick = function(event) {
     event.preventDefault();
-    more = false;
-    input.value = input.value + "/";
-    exponent = false;
-    done = false;
-    root = false;
-    extra = false;
+    last = input.value[input.value.length - 1];
+    if (input.value && last != "/") {
+        more = false;
+        input.value = input.value + "/";
+        exponent = false;
+        done = false;
+        root = false;
+        extra = false;
+    }
 }
 
 multiply.onclick = function(event) {
     event.preventDefault();
-    more = false;
-    input.value = input.value + "x";
-    exponent = false;
-    done = false;
-    root = false;
-    extra = false;
+    last = input.value[input.value.length - 1];
+    if (input.value && last != "x") {
+        more = false;
+        input.value = input.value + "x";
+        exponent = false;
+        done = false;
+        root = false;
+        extra = false;
+    }
 }
 
 square.onclick = function(event) {
     event.preventDefault();
     more = false;
-    if (input.value) {
+    last = input.value[input.value.length - 1];
+    if (input.value && isNumeric(last)) {
         first = input.value.substring(0, (input.value.length - recent.length));
         if (count == 1) {
             input.value = "(" + input.value + ")" + "\u00B2"; 
@@ -227,30 +240,37 @@ square.onclick = function(event) {
             input.value = first + "(" + recent + ")" + "\u00B2";
         }
         exponent = true;
+        done = false;
+        root = false;
+        extra = false;
     }
-    
-    done = false;
-    root = false;
-    extra = false;
 }
 
 cube.onclick = function(event) {
     event.preventDefault();
     more = false;
-    if (input.value) {
+    last = input.value[input.value.length - 1]; 
+    if (input.value && isNumeric(last)) {
         first = input.value.substring(0, (input.value.length - recent.length));
-        input.value = first + "(" + recent + ")" + "\u00B3";
+        if (count == 1) {
+            input.value = "(" + input.value + ")" + "\u00B3";
+        }
+        else {
+            input.value = first + "(" + recent + ")" + "\u00B3";
+        }
         exponent = true;
+        done = false;
+        root = false;
+        extra = false;
     }
-    done = false;
-    root = false;
-    extra = false;
 }
+
 let first; 
 cubeRoot.onclick = function(event) {
     event.preventDefault();
     more = false;
-    if (input.value) {
+    last = input.value[input.value.length - 1];
+    if (input.value && isNumeric(last)) {
         first = input.value.substring(0, (input.value.length - recent.length));
         if (count == 1) {
             input.value = "\u00B3" + "\u221A" + "(" + input.value + ")"; 
@@ -259,21 +279,31 @@ cubeRoot.onclick = function(event) {
             input.value = first + "\u00B3" + "\u221A" + "(" + recent + ")"; 
         }
         root = true;
+        exponent = false;
+        done = false;
+        extra = false;
     }
-    exponent = false;
-    done = false;
-    extra = false;
 }
 
 sqrt.onclick = function(event) {
     event.preventDefault();
     more = false;
-    input.value = "\u00B2" + "\u221A" + "(" + input.value + ")";
-    root = true;
-    exponent = false;
-    done = false;
-    more = false;
-    extra = false;
+    last = input.value[input.value.length - 1];
+    if (input.value && isNumeric(last)) {
+        first = input.value.substring(0, (input.value.length - recent.length));
+        if (count == 1) {
+            input.value = "\u00B2" + "\u221A" + "(" + input.value + ")";
+        }
+        else {
+            input.value = first + "\u00B2" + "\u221A" + "(" + recent + ")";
+        }
+        root = true;
+        exponent = false;
+        done = false;
+        more = false;
+        extra = false;
+    }
+    
 }
 
 let exponents = {
@@ -350,7 +380,6 @@ clear.onclick = function(event) {
     root = false;
     more = false;
     extra = false;
-
 }
 
 
@@ -361,18 +390,28 @@ open.onclick = function(event) {
     done = false;
     root = false;
     more = false;
-    extra = false;
-    
+    extra = false;    
 }
+
+let allowable;
+let iteration; 
+
 
 close.onclick = function(event) {
     event.preventDefault();
+    allowable = 0;
+    iteration = 1;
     input.value = input.value + ")";
     exponent = false;
     done = false;
     root = false;
     more = false;
     extra = false;
+    for (let ind = input.value.length; ind > input.value.length; ind--) {
+        if (input.value[ind] == "(") {
+            allowable++;
+        }
+    }
 }
 
 
