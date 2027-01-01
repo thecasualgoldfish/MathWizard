@@ -448,7 +448,6 @@ calculate.onclick = function(event) {
                         }
                         if (power) {
                             input.value = input.value.replace(")" + power, "**" + real);
-                            input.value = input.value.replace("(", "");
                         }
                         real = "";
                         power = "";
@@ -515,6 +514,7 @@ calculate.onclick = function(event) {
         extra = false;
         input.value = eval(input.value);
         input.value = input.value.replaceAll("NaN", "Math Error");
+
     }    
 }
 
