@@ -31,15 +31,24 @@ let factorial = document.querySelector("#calcFactorial");
 let numbers = document.querySelectorAll(".number");
 let decimal = document.querySelector("#calcDecimal");
 let y_root_x = document.querySelector("#calcYrootX");
+let themeCard = document.querySelector("#themes");
 let last;
 let exponent = false;
 let root = false;
 let secondbut = true;
 let done = false;
+themeCard.style.visibility = "hidden";
 
 theme.onclick = function(event) {
     event.preventDefault();
-    alert("Coming Soon!");
+    if (themeCard.style.visibility == "visible") {
+        themeCard.style.visibility = "hidden";
+    }
+    else {
+        themeCard.style.visibility = "visible";
+    }
+    
+    
 }
 
 y_to_x.onclick = function(event) {
