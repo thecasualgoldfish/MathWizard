@@ -30,7 +30,8 @@ let calculate = document.querySelector("#calcEnter");
 let factorial = document.querySelector("#calcFactorial");
 let numbers = document.querySelectorAll(".number");
 let decimal = document.querySelector("#calcDecimal");
-let y_root_x = document.querySelector("#calcYrootX")
+let y_root_x = document.querySelector("#calcYrootX");
+let last;
 let exponent = false;
 let root = false;
 let secondbut = true;
@@ -43,15 +44,29 @@ theme.onclick = function(event) {
 
 y_to_x.onclick = function(event) {
     event.preventDefault();
-    more = false;
     let last = input.value[input.value.length - 1];
-    if (isNumeric(last)) {
+    more = false;
+    if (y_to_x.textContent == "e\u02E3") {
+        if (isNumeric(last)) {
+            input.value = input.value + "x" + 2.4178;
+        }
+        else {
+            input.value = input.value + 2.4178;
+        }
         exponent = true;
     }
     else {
-        input.value = input.value + "0";
-        exponent = true;
+        if (isNumeric(last)) {
+            exponent = true;
+        }
+        else {
+            input.value = input.value + "0";
+            exponent = true;
+        }
     }
+    done = true;
+    root = false;
+    extra = false;
 }
 
 y_root_x.onclick = function(event) {
@@ -66,12 +81,26 @@ y_root_x.onclick = function(event) {
         input.value = input.value + "0";
         root = true;
     }
+    done = true;
+    exponent = false;
+    extra = false;
+}
+
+input.oninput = function(event) {
+    event.preventDefault();
+    if (input.value[input.value.length -1] == input.value[input.value.length - 2] && !isNumeric(input.value[input.value.length - 2])) {
+        input.value = input.value - input.value[input.value.length - 1];
+    }
 }
 
 decimal.onclick = function(event) {
     event.preventDefault();
     more = false;
     input.value = input.value + ".";
+    done = true;
+    exponent = false;
+    root = false;
+    extra = false;
 }
 
 sin.onclick = function(event) {
@@ -84,6 +113,9 @@ sin.onclick = function(event) {
         input.value = "sin\u207B\u00B9(" + eval(input.value) + ")";
     }
     done = true;
+    exponent = false;
+    root = false;
+    extra = false;
 }
 
 cos.onclick = function(event) {
@@ -96,6 +128,8 @@ cos.onclick = function(event) {
         input.value = "cos\u207B\u00B9(" + eval(input.value) + ")";
     }
     done = true;
+    exponent = false;
+    extra = false;
 }
 
 tan.onclick = function(event) {
@@ -108,12 +142,19 @@ tan.onclick = function(event) {
         input.value =  "tan\u207B\u00B9(" + eval(input.value) + ")";
     }
     done = true; 
+    exponent = false;
+    root = false;
+    extra = false;
 }
 
 plus.onclick = function(event) {
     event.preventDefault();
     more = false;
     input.value = input.value + "+";
+    exponent = false;
+    done = false;
+    root = false;
+    extra = false;
 }
 
 factorial.onclick = function(event) {
@@ -122,6 +163,10 @@ factorial.onclick = function(event) {
     if (input.value) {
         input.value = input.value + "!"; 
     }
+    exponent = false;
+    done = false;
+    root = false;
+    extra = false;
 }
 
 
@@ -129,42 +174,76 @@ minus.onclick = function(event) {
     event.preventDefault();
     more = false;
     input.value = input.value + "-";
+    exponent = false;
+    done = false;
+    root = false;
+    extra = false;
 }
 
 divide.onclick = function(event) {
     event.preventDefault();
     more = false;
     input.value = input.value + "/";
+    exponent = false;
+    done = false;
+    root = false;
+    extra = false;
 }
 
 multiply.onclick = function(event) {
     event.preventDefault();
     more = false;
     input.value = input.value + "x";
+    exponent = false;
+    done = false;
+    root = false;
+    extra = false;
 }
 
 square.onclick = function(event) {
     event.preventDefault();
     more = false;
     input.value = "(" + input.value + ")" + "\u00B2"; 
+    done = false;
+    root = false;
+    extra = false;
 }
 
 cube.onclick = function(event) {
     event.preventDefault();
     more = false;
-    input.value ="(" + input.value + ")" + "\u00B3";
+    if (input.value) {
+        first = input.value.substring(0, (input.value.length - recent.length));
+        input.value = first + "(" + recent + ")" + "\u00B3";
+        exponent = true;
+    }
+    done = false;
+    root = false;
+    extra = false;
 }
-
+let first; 
 cubeRoot.onclick = function(event) {
     event.preventDefault();
     more = false;
-    input.value = "\u221B" + "(" + input.value + ")"; 
+    if (input.value) {
+        first = input.value.substring(0, (input.value.length - recent.length));
+        input.value = first + "\u00B3" + "\u221A" + "(" + recent + ")"; 
+        root = true;
+    }
+    exponent = false;
+    done = false;
+    extra = false;
 }
 
 sqrt.onclick = function(event) {
     event.preventDefault();
     more = false;
-    input.value = "\u221A" + "(" + input.value + ")";
+    input.value = "\u00B2" + "\u221A" + "(" + input.value + ")";
+    root = true;
+    exponent = false;
+    done = false;
+    more = false;
+    extra = false;
 }
 
 let exponents = {
@@ -182,12 +261,22 @@ let exponents = {
 
 let check = 0;
 let more = false;
-let first = "";
+let recent = "";
 let integer; 
+let extra = false;
 let powers = Object.keys(exponents);
 numbers.forEach(function(button) { // used ai to figure out how to add event listener since ive never done before
     button.addEventListener("click", function(event) {
         event.preventDefault();
+        if (extra == false) {
+            recent = "";
+            extra = true;
+            recent += button.textContent.trim();
+        }
+        else {
+            recent += button.textContent.trim();
+        }
+        
         if (exponent) {
             if (more == false) {
                 input.value = "(" + input.value + ")" + powers[Number(button.textContent.trim())];
@@ -217,7 +306,6 @@ numbers.forEach(function(button) { // used ai to figure out how to add event lis
         else {
             input.value = input.value + button.textContent.trim();
         }
-
     });
 });
 
@@ -229,6 +317,7 @@ clear.onclick = function(event) {
     done = false;
     root = false;
     more = false;
+    extra = false;
 
 }
 
@@ -236,11 +325,22 @@ clear.onclick = function(event) {
 open.onclick = function(event) {
     event.preventDefault();
     input.value = input.value + "(";
+    exponent = false;
+    done = false;
+    root = false;
+    more = false;
+    extra = false;
+    
 }
 
 close.onclick = function(event) {
     event.preventDefault();
     input.value = input.value + ")";
+    exponent = false;
+    done = false;
+    root = false;
+    more = false;
+    extra = false;
 }
 
 
@@ -255,8 +355,6 @@ second.onclick = function(event) {
         cos.style.fontSize = "20px";
         tan.style.fontSize = "20px";
         secondbut = false;
-        more = false;
-        
     }
 
     else if (secondbut == false && done == false) {
@@ -268,7 +366,6 @@ second.onclick = function(event) {
         cos.style.fontSize = "30px";
         tan.style.fontSize = "30px";
         secondbut=true;
-        more = false;
     }
     else {
 
@@ -302,97 +399,123 @@ function isNumeric(str) {
  
 calculate.onclick = function(event) {
     event.preventDefault();
-    if (secondbut == true) {
-        input.value = input.value.replaceAll("sin", "Math.sin");
-        input.value = input.value.replaceAll("cos", "Math.cos");
-        input.value = input.value.replaceAll("tan", "Math.tan");
-    }
-    else {
-        input.value = input.value.replaceAll("tan\u207B\u00B9", "Math.atan");
-        input.value = input.value.replaceAll("sin\u207B\u00B9", "Math.asin");
-        input.value = input.value.replaceAll("cos\u207B\u00B9", "Math.acos");
-    }
-    input.value = input.value.replaceAll("x", " * ");
-    // input.value = input.value.replaceAll("\u221B", "Math.cbrt");
-    // input.value = input.value.replaceAll("\u221A", "Math.sqrt");
-    let original = input.value;
-    let number = "";
-    let check = 1;
-    let save;
-    for (let char of original) {
-        if (isNumeric(char)) {
-            let firstNum = original.indexOf(char);
-            number+=char;
-            for (let i = (firstNum + 1); i < (original.length); i++) {
-                if (isNumeric(original[i])) {
-                    number+=original[i];
+    if (input.value) {
+        if (secondbut == true) {
+            input.value = input.value.replaceAll("sin", "Math.sin");
+            input.value = input.value.replaceAll("cos", "Math.cos");
+            input.value = input.value.replaceAll("tan", "Math.tan");
+        }
+        else {
+            input.value = input.value.replaceAll("tan\u207B\u00B9", "Math.atan");
+            input.value = input.value.replaceAll("sin\u207B\u00B9", "Math.asin");
+            input.value = input.value.replaceAll("cos\u207B\u00B9", "Math.acos");
+        }
+        input.value = input.value.replaceAll("x", " * ");
+        let original = input.value;
+        let number = "";
+        let power;
+        let real;
+        for (let position = 0; position < original.length; position++) {/* AI suggested replacement to allow tracking of the position
+                                                                        this allows the function to calculate equations that are seperated 
+                                                                        by a plus sign or different operators without having the wrong index.
+                                                                        */
+            let char = original[position]; 
+            if (isNumeric(char)) {
+                number = "";
+                let firstNum = position; // AI suggested 
+                number+=char;
+                for (let i = (firstNum + 1); i < (original.length); i++) {
+                    if (isNumeric(original[i])) {
+                        number+=original[i];
+                    }
+                    else if (
+                        powers.includes(original[i+1]) &&
+                        original[i+2] != "\u221A"
+                    ) { // AI suggested conditional. && part was added because certain equations couldn't be calculated and recognized properly.
+                        power = "";
+                        real = "";
+                        for (let idx = (i+1); idx < original.length; idx++ ) {
+                            if (powers.includes(original[idx])) {
+                                power+=original[idx];
+                            }
+                            else {
+                                break;
+                            }
+                        }
+                        for (num of power) {
+                            num = exponents[num];
+                            real += num;
+                        }
+                        if (power) {
+                            input.value = input.value.replace(")" + power, "**" + real);
+                        }
+                        real = "";
+                        power = "";
+                    }
+                    else if (original[i] == "!") {
+                        input.value = input.value.replace(number + "!", "factorialCall(" + number + ", 1)");
+                        number = "";
+                        break;
+                    }
+                    else if (original[i] == "+" || original[i] == "-" || original[i] == "/" || original[i] == "x") {
+                        break;
+                    }
                 }
-                else if (powers.includes(original[i+1])) {
-                    let power = "";
-                    let real = "";
-                    for (let idx = (i+1); i < original.length; idx++ ) {
-                        if (powers.includes(original[idx])) {
-                            power+=original[idx];
-                        }
-                        else {
-                            break;
-                        }
+                continue;
+            }
+            else if (powers.includes(char)) {
+                number = ""; // AI suggested fix 
+                let firstPow = original.indexOf(char);
+                power = "";
+                real = "";
+                power+=char;
+                for (let i = (firstPow + 1); i < (original.length); i++) {
+                    if (powers.includes(original[i])) {
+                        power+=original[i];
                     }
-                    for (num of power) {
-                        num = exponents[num];
-                        real += num;
+                    else if (isNumeric(original[i+2])) {
+                            for (let idx = (i+2); idx < original.length; idx++) {
+                                if (isNumeric(original[idx])) {
+                                    number+=original[idx];
+                                }
+                                else {
+                                    break;
+                                }
+                            }
+                            for (num of power) {
+                                num = exponents[num];
+                                real += num;
+                            }
+                            if (original.includes("\u221A")) {
+                                input.value = input.value.replace(
+                                    power + "\u221A(" + number + ")",
+                                    "Math.pow(" + number + ", 1/" + real + ")"
+                                );
+                            } /* this "if" block was written by AI to prevent errors. my replacement was non reliant
+                                on the parentheses placement or root placement so before, 
+                                it could find the wrong digit on accident.
+                              */
+                            real = "";
+                            power = "";
+                            number = "";
                     }
-                    if (power) {
-                        input.value = input.value.replace(")" + power, "**" + real);
-                        input.value = input.value.replace("(" + real, "" + real);
+                    else if (original[i] == "+" || original[i] == "-" || original[i] == "/" || original[i] == "x") {
+                        break;
                     }
-                    real = "";
-                    power = "";
                 }
-                else if (original[i] == "!") {
-                    input.value = input.value.replace(number + "!", "factorialCall(" + number + ", 1)");
-                    number = "";
-                    break;
-                }
-                else if (original[idx] == "\u221A"){
-                    for (let numb = idx; numb < original.length; numb++) {
-                        if (isNumeric(original[numb]) && check < 3) {
-                            number+=original[numb];
-                            check++;
-                        }
-                        else if (!isNumeric(original[numb] && check == 1)) {
-                            continue;
-                        }
-                        else if (original[numb] != "(") {
-                            break;
-                        }
-                        else {
-                            break;
-                        }
-                    }
-                    save = idx;
-                    for (idx = (idx - 1); idx >= 0; idx--) {
-                        if (powers.includes(original[idx])) {
-                            power+=original[idx];
-                        }
-                        else {
-                            break;
-                        }
-                    }
-                    for (let index = (power.length-1); index >=0; index--) {
-                        integer = original[idx];
-                        real += exponents[integer];   
-                    }
-                    input.value = input.value.slice(idx, (original.length - 1));
-                    input.value = input.value.replace("\u221A(" + number, "Math.pow(" + num  + ", 1/" + real);
-                }
-                else {
-                    number = "";
-                    break;
-                }
+                continue;   
             }
         }
-        
-    }
-    input.value = eval(input.value);
+        more = false;
+        root = false;
+        power = false;
+        exponent = false;
+        done = false;
+        extra = false;
+        input.value = eval(input.value);
+        input.value = input.value.replaceAll("NaN", "Math Error");
+
+    }    
 }
+
+
