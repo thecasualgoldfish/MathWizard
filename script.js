@@ -66,7 +66,7 @@ y_to_x.onclick = function(event) {
         exponent = true;
     }
     else {
-        if (isNumeric(last)) {
+        if (isNumeric(last) || last == ")" || last == "(" || powers.includes(last)) {
             exponent = true;
         }
         else {
@@ -214,10 +214,16 @@ square.onclick = function(event) {
     event.preventDefault();
     more = false;
     if (input.value) {
-        
+        first = input.value.substring(0, (input.value.length - recent.length));
+        if (count == 1) {
+            input.value = "(" + input.value + ")" + "\u00B2"; 
+        }
+        else {
+            input.value = first + "(" + recent + ")" + "\u00B2";
+        }
+        exponent = true;
     }
-
-    input.value = "(" + input.value + ")" + "\u00B2"; 
+    
     done = false;
     root = false;
     extra = false;
@@ -333,6 +339,7 @@ clear.onclick = function(event) {
     event.preventDefault();
     input.value = "";   
     check=0;
+    count = 0;
     exponent = false;
     done = false;
     root = false;
@@ -534,7 +541,14 @@ calculate.onclick = function(event) {
         done = false;
         extra = false;
         input.value = eval(input.value);
-        input.value = input.value.replaceAll("NaN", "Math Error");
+        input.value = input.value.replaceAll("NaN", "Undefined");
+        if (input.value != "Undefined" || input.value != "Infinity" || input.value != "NaN") {
+            recent = input.value;
+        }
+        else {
+            recent = "";
+        }
+        count = 0;
 
     }    
 }
