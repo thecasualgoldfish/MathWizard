@@ -212,7 +212,11 @@ square.onclick = function(event) {
 cube.onclick = function(event) {
     event.preventDefault();
     more = false;
-    input.value ="(" + input.value + ")" + "\u00B3";
+    if (input.value) {
+        first = input.value.substring(0, (input.value.length - recent.length));
+        input.value = first + "(" + recent + ")" + "\u00B3";
+        exponent = true;
+    }
     done = false;
     root = false;
     extra = false;
@@ -411,15 +415,23 @@ calculate.onclick = function(event) {
         let number = "";
         let power;
         let real;
-        for (let char of original) {
+        for (let position = 0; position < original.length; position++) {/* AI suggested replacement to allow tracking of the position
+                                                                        this allows the function to calculate equations that are seperated 
+                                                                        by a plus sign or different operators without having the wrong index.
+                                                                        */
+            let char = original[position]; 
             if (isNumeric(char)) {
-                let firstNum = original.indexOf(char);
+                number = "";
+                let firstNum = position; // AI suggested 
                 number+=char;
                 for (let i = (firstNum + 1); i < (original.length); i++) {
                     if (isNumeric(original[i])) {
                         number+=original[i];
                     }
-                    else if (powers.includes(original[i+1])) {
+                    else if (
+                        powers.includes(original[i+1]) &&
+                        original[i+2] != "\u221A"
+                    ) { // AI suggested conditional. && part was added because certain equations couldn't be calculated and recognized properly.
                         power = "";
                         real = "";
                         for (let idx = (i+1); idx < original.length; idx++ ) {
@@ -434,7 +446,7 @@ calculate.onclick = function(event) {
                             num = exponents[num];
                             real += num;
                         }
-                        if (exponent) {
+                        if (power) {
                             input.value = input.value.replace(")" + power, "**" + real);
                             input.value = input.value.replace("(", "");
                         }
@@ -446,40 +458,14 @@ calculate.onclick = function(event) {
                         number = "";
                         break;
                     }
-                    else if (powers.includes(char)) {
-                        let firstPow = original.indexOf(char);
-                        power = "";
-                        real = "";
-                        power+=char;
-                        for (let i = (firstPow + 1); i < (original.length); i++) {
-                            if (powers.includes(original[i])) {
-                                power+=original[i];
-                            }
-                            else if (isNumeric(original[i+2])) {
-                                    for (let idx = (i+2); idx < original.length; idx++) {
-                                        if (isNumeric(original[idx])) {
-                                            number+=original[idx];
-                                        }
-                                        else {
-                                            break;
-                                        }
-                                    }
-                                    for (num of power) {
-                                        num = exponents[num];
-                                        real += num;
-                                    }
-                                    if (root) {
-                                        input.value = input.value.replace(power + "\u221A(" + number + ")", "Math.pow(" + number + ", 1/" + real + ")");
-                                    }
-                                    real = "";
-                                    power = "";
-                                    number = "";
-                            }
-                        }
-                            
+                    else if (original[i] == "+" || original[i] == "-" || original[i] == "/" || original[i] == "x") {
+                        break;
                     }
-                
+                }
+                continue;
+            }
             else if (powers.includes(char)) {
+                number = ""; // AI suggested fix 
                 let firstPow = original.indexOf(char);
                 power = "";
                 real = "";
@@ -501,19 +487,26 @@ calculate.onclick = function(event) {
                                 num = exponents[num];
                                 real += num;
                             }
-                            if (root) {
-                                input.value = input.value.replace(power + "\u221A(" + number + ")", "Math.pow(" + number + ", 1/" + real + ")");
-                            }
+                            if (original.includes("\u221A")) {
+                                input.value = input.value.replace(
+                                    power + "\u221A(" + number + ")",
+                                    "Math.pow(" + number + ", 1/" + real + ")"
+                                );
+                            } /* this "if" block was written by AI to prevent errors. my replacement was non reliant
+                                on the parentheses placement or root placement so before, 
+                                it could find the wrong digit on accident.
+                              */
                             real = "";
                             power = "";
                             number = "";
                     }
+                    else if (original[i] == "+" || original[i] == "-" || original[i] == "/" || original[i] == "x") {
+                        break;
+                    }
                 }
-                    
+                continue;   
             }
-            
         }
-    }
         more = false;
         root = false;
         power = false;
@@ -522,7 +515,7 @@ calculate.onclick = function(event) {
         extra = false;
         input.value = eval(input.value);
         input.value = input.value.replaceAll("NaN", "Math Error");
-
     }    
 }
-}
+
+
