@@ -54,7 +54,7 @@ theme.onclick = function(event) {
 
 y_to_x.onclick = function(event) {
     event.preventDefault();
-    let last = input.value[input.value.length - 1];
+    last = input.value[input.value.length - 1];
     more = false;
     if (y_to_x.textContent == "e\u02E3") {
         if (isNumeric(last)) {
@@ -83,7 +83,7 @@ y_root_x.onclick = function(event) {
     event.preventDefault();
     check = 0;
     more = false;
-    let last = input.value[input.value.length - 1];
+    last = input.value[input.value.length - 1];
     if (isNumeric(last) || last == ")") {
         root = true;
     }
@@ -103,14 +103,19 @@ input.oninput = function(event) {
     }
 }
 
+
 decimal.onclick = function(event) {
     event.preventDefault();
     more = false;
-    input.value = input.value + ".";
-    done = true;
-    exponent = false;
-    root = false;
-    extra = false;
+    last = input.value[input.value.length - 1];
+    if (last != ".") {
+        input.value = input.value + ".";
+        done = true;
+        exponent = false;
+        root = false;
+        extra = false;
+    }
+
 }
 
 sin.onclick = function(event) {
