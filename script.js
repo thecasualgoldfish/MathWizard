@@ -382,15 +382,22 @@ clear.onclick = function(event) {
     extra = false;
 }
 
+let symbols = ["+", "-", "/", "x"];
 
 open.onclick = function(event) {
     event.preventDefault();
-    input.value = input.value + "(";
-    exponent = false;
-    done = false;
-    root = false;
-    more = false;
-    extra = false;    
+    last = input.value[input.value - 1];
+    if (symbols.includes(last) || input.value == "") {
+        input.value = input.value + "(";
+        exponent = false;
+        done = false;
+        root = false;
+        more = false;
+        extra = false;  
+    }
+    else {
+
+    }  
 }
 
 let allowable;
