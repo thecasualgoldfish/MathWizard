@@ -48,10 +48,10 @@ y_to_x.onclick = function(event) {
     more = false;
     if (y_to_x.textContent == "e\u02E3") {
         if (isNumeric(last)) {
-            input.value = input.value + "x" + 2.4178;
+            input.value = input.value + "x" + 2.71828;
         }
         else {
-            input.value = input.value + 2.4178;
+            input.value = input.value + 2.71828;
         }
         exponent = true;
     }
@@ -420,7 +420,7 @@ calculate.onclick = function(event) {
                                                                         by a plus sign or different operators without having the wrong index.
                                                                         */
             let char = original[position]; 
-            if (isNumeric(char)) {
+            if (isNumeric(char) || char == "." || char == "-")  {
                 number = "";
                 let firstNum = position; // AI suggested 
                 number+=char;
@@ -447,8 +447,7 @@ calculate.onclick = function(event) {
                             real += num;
                         }
                         if (power) {
-                            input.value = input.value.replace(")" + power, "**" + real);
-                            input.value = input.value.replace("(" + number, number);
+                            input.value = input.value.replace("(" + number + ")" + power, "Math.pow(" + number + "," + real + ")")
                         }
                         real = "";
                         power = "";
