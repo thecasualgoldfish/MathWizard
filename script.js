@@ -425,7 +425,7 @@ calculate.onclick = function(event) {
                 let firstNum = position; // AI suggested 
                 number+=char;
                 for (let i = (firstNum + 1); i < (original.length); i++) {
-                    if (isNumeric(original[i])) {
+                    if (isNumeric(original[i]) || original[i] == "." || original[i] == "-") {
                         number+=original[i];
                     }
                     else if (
@@ -448,6 +448,7 @@ calculate.onclick = function(event) {
                         }
                         if (power) {
                             input.value = input.value.replace(")" + power, "**" + real);
+                            input.value = input.value.replace("(" + number, number);
                         }
                         real = "";
                         power = "";
@@ -473,9 +474,9 @@ calculate.onclick = function(event) {
                     if (powers.includes(original[i])) {
                         power+=original[i];
                     }
-                    else if (isNumeric(original[i+2])) {
+                    else if (isNumeric(original[i]) || original[i] == "." || original[i] == "-") {
                             for (let idx = (i+2); idx < original.length; idx++) {
-                                if (isNumeric(original[idx])) {
+                                if (isNumeric(original[i]) || original[i] == "." || original[i] == "-") {
                                     number+=original[idx];
                                 }
                                 else {
@@ -503,6 +504,7 @@ calculate.onclick = function(event) {
                         break;
                     }
                 }
+                number="";
                 continue;   
             }
         }
