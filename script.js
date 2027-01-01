@@ -395,23 +395,38 @@ open.onclick = function(event) {
 
 let allowable;
 let iteration; 
-
+let checked = false;
 
 close.onclick = function(event) {
     event.preventDefault();
     allowable = 0;
     iteration = 1;
-    input.value = input.value + ")";
     exponent = false;
     done = false;
     root = false;
     more = false;
     extra = false;
-    for (let ind = input.value.length; ind > input.value.length; ind--) {
-        if (input.value[ind] == "(") {
-            allowable++;
+    if (checked == false) {
+        for (let ind = input.value.length; ind > input.value.length; ind--) {
+            if (isNumeric(input.value[ind]) && iteration == 1) {
+                continue;
+            }
+            else if (isNumeric(input.value[ind] && iteration > 1)) {
+                break;
+            }
+            if (input.value[ind] == "(") {
+                allowable++;
+                iteration++;
+            }
+            checked = true;
         }
     }
+    else {
+        for (allowable; allowable > 0; allowable--) {
+            input.value = input.value + ")";
+        }
+    }
+    
 }
 
 
