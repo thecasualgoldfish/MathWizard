@@ -33,6 +33,7 @@ let decimal = document.querySelector("#calcDecimal");
 let y_root_x = document.querySelector("#calcYrootX");
 let themeCard = document.querySelector("#themes");
 let last;
+let count = 0;
 let exponent = false;
 let root = false;
 let secondbut = true;
@@ -212,6 +213,10 @@ multiply.onclick = function(event) {
 square.onclick = function(event) {
     event.preventDefault();
     more = false;
+    if (input.value) {
+        
+    }
+
     input.value = "(" + input.value + ")" + "\u00B2"; 
     done = false;
     root = false;
@@ -236,7 +241,12 @@ cubeRoot.onclick = function(event) {
     more = false;
     if (input.value) {
         first = input.value.substring(0, (input.value.length - recent.length));
-        input.value = first + "\u00B3" + "\u221A" + "(" + recent + ")"; 
+        if (count == 1) {
+            input.value = "\u00B3" + "\u221A" + "(" + input.value + ")"; 
+        }
+        else {
+            input.value = first + "\u00B3" + "\u221A" + "(" + recent + ")"; 
+        }
         root = true;
     }
     exponent = false;
@@ -279,6 +289,7 @@ numbers.forEach(function(button) { // used ai to figure out how to add event lis
         event.preventDefault();
         if (extra == false) {
             recent = "";
+            count++;
             extra = true;
             recent += button.textContent.trim();
         }
@@ -456,7 +467,7 @@ calculate.onclick = function(event) {
                             real += num;
                         }
                         if (power) {
-                            input.value = input.value.replace("(" + number + ")" + power, "Math.pow(" + number + "," + real + ")")
+                            input.value = input.value.replace("(" + number + ")" + power, number + "**" + real)
                         }
                         real = "";
                         power = "";
@@ -483,8 +494,8 @@ calculate.onclick = function(event) {
                         power+=original[i];
                     }
                     else if (isNumeric(original[i]) || original[i] == "." || original[i] == "-") {
-                            for (let idx = (i+2); idx < original.length; idx++) {
-                                if (isNumeric(original[i]) || original[i] == "." || original[i] == "-") {
+                            for (let idx = i ; idx < original.length; idx++) { 
+                                if (isNumeric(original[idx]) || original[idx] == "." || original[idx] == "-") {
                                     number+=original[idx];
                                 }
                                 else {
