@@ -41,13 +41,19 @@ body {
     margin-top: 20px;
 }
 
+#message {
+    grid-column: 1;
+    justify-content: center;
+}
+
 #calculator {
-    display: flex;
-    justify-self: center;
+    grid-column: 2;
+    justify-content: center;
     width: 380px;
     height: 550px;
     border-radius: 12px;
     margin-top: 10px;
+    margin-left: 30%;
     background-color: black;
     flex-direction: column;
 }
@@ -77,6 +83,42 @@ body {
     font-size: 30px;
 }
 
+#themeTitle {
+    grid-column: 3;
+}
+
+#page {
+    display: grid;
+}
+
+.butRow {
+    display: flex;
+    justify-self: center;
+    margin-bottom: 2%;
+}
+
+#pinkTheme, #darkTheme, #yellowTheme, #purpleTheme {
+    width: 60px;
+    height: 30px;
+    border-radius: 5px;
+}
+
+#pinkTheme {
+    margin-right: 10px;
+}
+
+#yellowTheme {
+    margin-right: 10px;
+}
+
+#themes {
+    width: 150px;
+    height: 100px;
+    background-color: black;
+    grid-column: 3;
+    margin-left: auto;
+    border-radius: 12px;
+}
 #calcSin, #calcCos, #calcTan, #inSin, #inTan, #inCos {
     margin-top: 10px;
     width: 61.4px;
